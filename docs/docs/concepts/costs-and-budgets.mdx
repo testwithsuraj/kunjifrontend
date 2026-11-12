@@ -1,0 +1,56 @@
+---
+title: Costs & Budgets
+description: Track real-time token spend, view historical usage, and enforce daily spending limits.
+---
+
+One of Kunji's core principles is complete visibility into what each query costs.
+
+## Live Cost Meter
+
+Under every response, Kunji prints a metadata summary line:
+
+```text
+llama-3.3-70b-versatile · 48 in · 186 out · <$0.0002 · 0.6s
+```
+
+- **Model name**: Active foundation model.
+- **Tokens In**: Input prompt tokens.
+- **Tokens Out**: Completion response tokens.
+- **Cost**: Real dollar calculation based on live catalog pricing.
+- **Latency**: Total response time in seconds.
+
+---
+
+## Setting Daily Spending Budgets
+
+To ensure you never exceed your desired expenditure, configure a daily budget:
+
+```bash
+kunji config set budget.daily 2.00
+```
+
+### How Budget Enforcement Works
+
+- **At 80% of daily limit**: Kunji displays a yellow warning notification in the terminal.
+- **At 100% of daily limit**: Kunji halts further requests to paid providers, protecting you from unintended overages.
+
+To remove the budget limit:
+
+```bash
+kunji config set budget.daily 0
+```
+
+---
+
+## Checking Spend Metrics
+
+To view spend breakdown across models and providers:
+
+```bash
+# Today's spend
+kunji usage
+
+# Full monthly summary
+kunji usage --month
+```
+

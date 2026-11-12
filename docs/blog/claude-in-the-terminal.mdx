@@ -1,0 +1,46 @@
+---
+title: "Running Claude 3.5 Sonnet in Your Terminal: A Complete Guide"
+type: blog
+date: 2026-11-08
+description: "How to use Anthropic's flagship Claude 3.5 Sonnet directly from your command line with streaming responses, file context, and live cost tracking."
+mode: center
+pagination: false
+---
+
+Anthropic's **Claude 3.5 Sonnet** is widely regarded as one of the best AI models for programming, refactoring, and complex architectural reasoning.
+
+While most developers access Claude through the web console or Claude Pro (\$20/month), you can run Claude 3.5 Sonnet directly in your terminal with Kunji using an Anthropic API key.
+
+---
+
+### Why Use Claude in the Terminal?
+
+1. **No Context Switching**: Stay in your shell right beside your git repository, compiler, and editor.
+2. **Direct File Attachments**: Attach source files (`/file src/server.ts`) directly into your prompt.
+3. **Pay As You Go**: If you ask 10 coding questions a day, your monthly Anthropic API bill will likely be under **\$3.00**, compared to \$20/month for Claude Pro.
+4. **Shell Pipelines**: Pipe compiler errors, diffs, or logs straight into Claude:
+   ```bash
+   git diff | kunji ask -m anthropic:claude-3-5-sonnet-latest "Review these changes for security flaws"
+   ```
+
+---
+
+### Step-by-Step Setup
+
+#### 1. Generate an Anthropic API Key
+Sign in to the [Anthropic Console](https://console.anthropic.com/settings/keys) and create a new key.
+
+#### 2. Add the Key to Kunji
+Run:
+```bash
+kunji keys add anthropic
+```
+Paste your key (`sk-ant-...`). Kunji encrypts and saves it in your operating system's native keychain.
+
+#### 3. Start Chatting
+```bash
+kunji chat -m anthropic:claude-3-5-sonnet-latest
+```
+
+Every response streams in real time with high-accuracy Markdown rendering and a live cost meter showing tokens and dollar amounts.
+

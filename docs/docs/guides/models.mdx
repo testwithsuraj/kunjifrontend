@@ -1,0 +1,68 @@
+---
+title: Models & Switching
+description: Learn how to list, filter, select, and switch models mid-conversation in Kunji.
+---
+
+Kunji supports dozens of foundation models across multiple AI providers. You can change models mid-conversation without losing context.
+
+## Listing Available Models
+
+To view all models enabled by your configured API keys:
+
+```bash
+kunji models
+```
+
+To filter by provider or model name:
+
+```bash
+kunji models claude
+kunji models groq
+kunji models ollama
+```
+
+---
+
+## Switching Mid-Conversation
+
+While inside `kunji chat`, use `/model`:
+
+```text
+› /model
+```
+
+Press **Tab** to cycle through autocomplete options, or start typing to fuzzy match:
+
+```text
+› /model anthropic:claude-3-5-sonnet-latest
+  Switched to anthropic:claude-3-5-sonnet-latest
+```
+
+All prior messages in the conversation remain intact, allowing you to ask one model for an implementation and immediately ask another model to review or optimize it.
+
+---
+
+## Setting a Global Default Model
+
+To configure the default model for new sessions:
+
+```bash
+kunji config set model openai:gpt-4o
+```
+
+Or select your default model visually via the interactive menu:
+
+```bash
+kunji -> Settings -> Default model
+```
+
+---
+
+## Automatic Fallback
+
+If your primary model encounters rate limits (`429`) or server outages (`500/503`), Kunji can automatically failover to a designated fallback model:
+
+```bash
+kunji config set fallback groq:llama-3.3-70b-versatile
+```
+

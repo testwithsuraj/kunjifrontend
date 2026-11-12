@@ -1,0 +1,59 @@
+---
+title: CLI Commands
+description: Reference guide for all Kunji terminal commands, subcommands, and flags.
+---
+
+Kunji offers dedicated CLI subcommands for scripting and direct terminal usage.
+
+## Global Options
+
+```bash
+kunji [command] [options]
+```
+
+- `--help`, `-h`: Show usage assistance.
+- `--version`, `-v`: Print version number.
+
+---
+
+## Subcommands
+
+### `kunji chat`
+Starts an interactive chat session.
+- `-m, --model <name>`: Specify model for this session.
+- `-c, --continue [id]`: Continue the last session or a specific session by ID.
+
+### `kunji ask`
+Ask a single prompt and print the response to stdout without starting a chat loop.
+- `-f, --file <path>`: Attach a file.
+- `-m, --model <name>`: Specify model.
+- `--raw`: Print plain output without markdown formatting or headers (ideal for shell scripts).
+
+### `kunji compare`
+Send one prompt to multiple models in parallel.
+- `-m, --model <name>`: Model to compare (can be specified multiple times).
+
+### `kunji keys`
+Manage API keys in the OS keychain.
+- `kunji keys add <provider>`: Add or update an API key.
+- `kunji keys list`: List all configured providers.
+- `kunji keys test`: Verify credentials against active providers.
+- `kunji keys remove <provider>`: Remove stored key from keychain.
+
+### `kunji prompts`
+Manage saved reusable prompts.
+- `kunji prompts list`: List built-in and custom prompts.
+- `kunji prompts add <name> <text>`: Create a new saved prompt.
+- `kunji prompts delete <name>`: Delete a saved prompt.
+
+### `kunji usage`
+Inspect token consumption and spending.
+- `kunji usage`: Show today's usage breakdown.
+- `kunji usage --month`: Show current month's total spend.
+
+### `kunji doctor`
+Diagnose local Python environment, keychain access, and provider connectivity.
+
+### `kunji upgrade`
+Self-upgrade to the latest release from PyPI.
+

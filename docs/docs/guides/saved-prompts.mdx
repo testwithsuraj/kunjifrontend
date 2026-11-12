@@ -1,0 +1,61 @@
+---
+title: Saved Prompts
+description: Use ready-made prompts like @commit and @explain, or build custom reusable terminal workflows.
+---
+
+Saved prompts are pre-configured instructions tailored for common developer tasks, invoked with a `@name` prefix.
+
+## Built-in Prompts
+
+| Prompt | Description | Example Usage |
+| :--- | :--- | :--- |
+| **`@commit`** | Drafts a Git commit message from staged changes | `kunji @commit` |
+| **`@explain`** | Explains code, terminal errors, or concepts | `kunji @explain "TypeError: Cannot read property of undefined"` |
+| **`@review`** | Audits code for bugs, edge cases, and style | `git diff \| kunji @review` |
+| **`@fix`** | Identifies root causes and provides corrected code | `kunji @fix -f server.ts` |
+| **`@tests`** | Generates unit tests covering happy paths & edge cases | `kunji @tests -f utils.py` |
+| **`@summarize`**| Summarizes text into 3–7 actionable bullet points | `kunji @summarize -f meeting.txt` |
+| **`@translate`**| Translates input (prefix with `to <lang>:`) | `kunji @translate "to Spanish: see you soon"` |
+
+---
+
+## Writing Git Commits with `@commit`
+
+Inside any Git repository:
+
+```bash
+git add .
+kunji @commit
+```
+
+Kunji inspects `git diff --staged` locally, generates a conventional commit title with a concise summary body, and shows it in your terminal.
+
+To commit directly without copy-pasting:
+
+```bash
+git commit -m "$(kunji @commit --raw)"
+```
+
+---
+
+## Adding Custom Prompts
+
+Create your own reusable prompts:
+
+```bash
+kunji prompts add refactor "Refactor this code for readability, performance, and modern syntax."
+```
+
+Then run it anytime:
+
+```bash
+kunji @refactor -f src/legacy.js
+```
+
+To list or delete custom prompts:
+
+```bash
+kunji prompts list
+kunji prompts delete refactor
+```
+

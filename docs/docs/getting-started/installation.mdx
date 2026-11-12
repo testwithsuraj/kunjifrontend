@@ -1,0 +1,88 @@
+---
+title: "Installation"
+description: "Install Kunji on Windows, macOS, or Linux using pip, pipx, or standalone binaries."
+---
+
+Kunji requires **Python 3.11 or newer**. Standalone pre-compiled binaries are also available for Windows and Linux without requiring Python.
+
+## Install with pip
+
+### Windows
+Open **Windows Terminal**, **PowerShell**, or **Command Prompt** and run:
+
+```bash
+python -m pip install kunji
+```
+
+> If `python` is not found, try `py -m pip install kunji`. If neither works, install Python from [python.org](https://www.python.org/downloads/) and ensure **"Add python.exe to PATH"** is checked on the first screen of the installer.
+
+### macOS
+Open **Terminal** and run:
+
+```bash
+python3 -m pip install kunji
+```
+
+### Linux
+```bash
+python3 -m pip install --user kunji
+```
+
+If your Linux distribution uses an **externally managed environment** (Debian, Ubuntu 23+, Fedora), use `pipx`:
+
+```bash
+sudo apt install pipx
+pipx install kunji
+```
+
+---
+
+## Standalone Binaries (No Python Required)
+
+### Windows Standalone `.exe`
+1. Download `kunji-windows-x64.exe` from the [latest GitHub release](https://github.com/testwithsuraj/kunji/releases/latest).
+2. Rename it to `kunji.exe` and place it in a folder (e.g. `C:\Tools\kunji.exe`).
+3. Add that folder to your system `PATH` to run `kunji` from any command prompt.
+
+### Linux Binary
+Download `kunji-linux-x64` from [GitHub releases](https://github.com/testwithsuraj/kunji/releases/latest):
+
+```bash
+chmod +x kunji-linux-x64
+./kunji-linux-x64 --version
+```
+
+---
+
+## Verify Your Installation
+
+Verify that Kunji is properly installed and detected:
+
+```bash
+kunji --version
+```
+
+Run the built-in diagnostic checker:
+
+```bash
+kunji doctor
+```
+
+`kunji doctor` verifies your Python environment, file storage permissions, OS keychain access, and configured AI providers.
+
+---
+
+## Updating Kunji
+
+Kunji checks for updates daily via PyPI and can upgrade itself with a single command:
+
+```bash
+kunji upgrade
+```
+
+Or via pip:
+
+```bash
+python -m pip install --upgrade kunji
+```
+

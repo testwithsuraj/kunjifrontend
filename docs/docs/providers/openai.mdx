@@ -1,0 +1,31 @@
+---
+title: OpenAI
+description: Connect OpenAI models including GPT-4o, GPT-4o mini, and o1.
+---
+
+## 1. Get an API Key
+
+Create an API key from the [OpenAI Platform Dashboard](https://platform.openai.com/api-keys).
+
+## 2. Add to Kunji
+
+```bash
+kunji keys add openai
+```
+
+Paste your key (`sk-...`). Kunji verifies the key with OpenAI and saves it in your OS keychain.
+
+## 3. Usage
+
+Start chatting with GPT-4o:
+
+```bash
+kunji chat -m openai:gpt-4o
+```
+
+Or switch anytime inside a chat session:
+
+```text
+› /model openai:gpt-4o-mini
+```
+

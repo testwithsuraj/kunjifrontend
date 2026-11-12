@@ -1,0 +1,43 @@
+---
+title: Introducing Kunji
+type: blog
+date: 2026-11-12
+description: Why we built a terminal-first AI client with your own keys.
+mode: center
+pagination: false
+---
+
+Welcome to **Kunji**!
+
+*Kunji (कुंजी) means "key" in Hindi.*
+
+We built Kunji because chatting with modern AI models shouldn't require dozens of browser tabs, expensive multi-subscription lock-ins, or giving away your privacy.
+
+### The Problem with Browser AI Chat
+
+If you use AI every day for coding, writing, and research, you probably deal with:
+1. **Subscription Fatigue**: Paying \$20/month for ChatGPT Plus, \$20/month for Claude Pro, and more for Gemini Advanced.
+2. **Context Switching**: Leaving your editor or terminal to open a browser tab, copy-pasting code, and losing your terminal flow.
+3. **Privacy Concerns**: Your prompts and data sitting on third-party servers instead of communicating directly with official provider APIs.
+
+### The Kunji Way
+
+Kunji is a lightweight terminal app that connects directly to the providers you choose using your own API keys:
+
+```bash
+pip install kunji
+kunji
+```
+
+```
+you ──► kunji (on your computer) ──► the AI provider you choose
+          │
+          └── keys in your OS keychain, history and costs in local files
+```
+
+- **All Major Providers**: OpenAI, Anthropic, Gemini, Groq, OpenRouter, DeepSeek, Ollama, and OpenAI-compatible endpoints.
+- **Pay Only What You Use**: With API pricing, light-to-moderate use often costs under \$1–\$2 a month.
+- **Live Cost Meter**: See the exact token count and dollar cost for every response.
+- **Zero Intermediary**: Prompts travel straight from your computer to the AI provider over HTTPS. Kunji has no tracking or telemetry servers.
+
+Get started in 2 minutes with our [Quickstart Guide](/docs/getting-started/quickstart).

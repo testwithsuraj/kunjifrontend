@@ -1,0 +1,57 @@
+---
+title: Configuration & Files
+description: File locations, environment variables, and configuration options.
+---
+
+Kunji stores its configuration, chat logs, and cached model catalogs in standard operating system directories.
+
+## File Locations
+
+| Operating System | Settings & Data Directory |
+| :--- | :--- |
+| **Windows** | `%APPDATA%\kunji` |
+| **macOS** | `~/Library/Application Support/kunji` |
+| **Linux** | `~/.config/kunji` (or `$XDG_CONFIG_HOME/kunji`) |
+
+Inside this directory:
+- `config.json`: General preferences (default model, budget limits).
+- `prompts.json`: User-defined custom saved prompts.
+- `history/`: Saved conversation logs.
+- `cache/`: Local cache of model price lists and provider metadata.
+
+> **Note**: API keys are **never** stored in these files. They are saved in your OS Keychain.
+
+---
+
+## Configuration Settings
+
+Get or set configuration properties using `kunji config`:
+
+```bash
+# View all configuration values
+kunji config list
+
+# Set default model
+kunji config set model openai:gpt-4o
+
+# Set daily spending limit (in USD)
+kunji config set budget.daily 2.00
+
+# Set automatic fallback model
+kunji config set fallback groq:llama-3.3-70b-versatile
+```
+
+---
+
+## Environment Variables
+
+For headless environments (such as CI/CD or servers without desktop keychains), Kunji accepts API keys via standard environment variables:
+
+| Provider | Environment Variable |
+| :--- | :--- |
+| **OpenAI** | `OPENAI_API_KEY` |
+| **Anthropic** | `ANTHROPIC_API_KEY` |
+| **Gemini** | `GEMINI_API_KEY` |
+| **Groq** | `GROQ_API_KEY` |
+| **OpenRouter** | `OPENROUTER_API_KEY` |
+

@@ -1,0 +1,57 @@
+---
+title: "Automate Your Git Commit Messages with @commit"
+type: blog
+date: 2026-11-06
+description: "How to generate concise, conventional Git commit messages from your staged diffs in one keystroke using Kunji."
+mode: center
+pagination: false
+---
+
+Writing informative Git commit messages is essential for codebase maintainability, but it often interrupts developer momentum.
+
+Kunji solves this with the built-in **`@commit`** prompt.
+
+---
+
+### How `@commit` Works
+
+Inside any Git repository with staged changes:
+
+```bash
+git add .
+kunji @commit
+```
+
+Kunji locally executes `git diff --staged`, analyzes the changed files, and constructs a conventional commit message following standard open-source conventions:
+
+```text
+feat(auth): add OAuth2 refresh token rotation and session revocation
+
+- Implement automatic refresh token rotation on token expiration
+- Add redis store for revoked session tracking
+- Update auth middleware to reject revoked refresh tokens
+```
+
+---
+
+### Direct Commit Pipeline
+
+If you want Kunji to commit directly without manual copy-pasting, pass `--raw`:
+
+```bash
+git commit -m "$(kunji @commit --raw)"
+```
+
+You can even create a Git alias in your `~/.gitconfig`:
+
+```ini
+[alias]
+    aic = "!git commit -m \"$(kunji @commit --raw)\""
+```
+
+Now, after staging files, you can simply type:
+
+```bash
+git aic
+```
+

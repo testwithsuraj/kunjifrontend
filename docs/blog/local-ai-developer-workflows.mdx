@@ -1,0 +1,47 @@
+---
+title: "Zero-Cost Local AI: Terminal Workflows with Ollama"
+type: blog
+date: 2026-11-01
+description: "Run open-weights models like Llama 3.2, Qwen 2.5 Coder, and DeepSeek R1 locally on your machine with zero API fees and complete offline privacy."
+mode: center
+pagination: false
+---
+
+Modern open-weights models have reached quality levels that make them viable for everyday coding tasks, error debugging, and code generation.
+
+When paired with Kunji, you can use **[Ollama](https://ollama.ai)** to run local AI in your terminal with zero subscription fees, zero API charges, and 100% offline privacy.
+
+---
+
+### Why Run Local AI in Your Terminal?
+
+- **100% Private**: Ideal for proprietary enterprise codebases, sensitive financial logs, and confidential notes that cannot leave your machine.
+- **Works Offline**: Keep coding and debugging on airplanes, trains, or during network disruptions.
+- **Zero Cost**: Every response displays **\$0.0000** on your Kunji cost meter.
+
+---
+
+### Quick Setup
+
+#### 1. Install Ollama and Pull a Model
+```bash
+# General purpose fast model
+ollama pull llama3.2
+
+# Specialized coding model
+ollama pull qwen2.5-coder:7b
+```
+
+#### 2. Connect Ollama in Kunji
+```bash
+kunji keys add ollama
+```
+Kunji automatically connects to your local Ollama daemon on `http://localhost:11434`.
+
+#### 3. Start Chatting
+```bash
+kunji chat -m ollama:qwen2.5-coder:7b
+```
+
+You can seamlessly switch back to cloud models anytime during a chat with `/model anthropic:claude-3-5-sonnet-latest` whenever you need complex architectural planning, giving you the best of both worlds.
+

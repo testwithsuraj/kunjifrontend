@@ -1,0 +1,56 @@
+---
+title: Free Local AI with Ollama
+description: Run models locally on your machine with Ollama — completely free, offline, and private.
+---
+
+Kunji provides first-class support for [Ollama](https://ollama.ai), enabling you to chat with open-weights models locally without an internet connection, API keys, or credit cards.
+
+## Prerequisites
+
+1. Download and install [Ollama](https://ollama.ai).
+2. Pull a model of your choice:
+
+```bash
+ollama pull llama3.2
+ollama pull qwen2.5-coder
+ollama pull deepseek-r1:8b
+```
+
+3. Ensure the Ollama server is running (`ollama serve` or via the menu bar app).
+
+---
+
+## Connecting Ollama in Kunji
+
+Add Ollama as a provider:
+
+```bash
+kunji keys add ollama
+```
+
+> **Note**: Ollama does not require an API key. Kunji connects directly to `http://localhost:11434`.
+
+---
+
+## Chatting with Local Models
+
+List your locally installed Ollama models:
+
+```bash
+kunji models ollama
+```
+
+Start chatting immediately:
+
+```bash
+kunji chat -m ollama:llama3.2
+```
+
+Or switch to it anytime inside a chat session:
+
+```text
+› /model ollama:qwen2.5-coder
+```
+
+Because Ollama runs locally on your hardware, every token generated is **\$0.0000** on your cost meter.
+

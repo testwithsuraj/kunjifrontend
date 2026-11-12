@@ -1,0 +1,53 @@
+---
+title: Chat History & Search
+description: Save, search, and resume past terminal conversations across work sessions.
+---
+
+Kunji automatically saves conversations locally on your machine, so you can revisit past discussions, inspect generated code, or resume work the next day.
+
+## Resuming Conversations
+
+To resume your most recent chat session right where you left off:
+
+```bash
+kunji chat -c
+```
+
+Or pass `--continue` with a specific conversation ID:
+
+```bash
+kunji chat -c 2026-11-12-auth-refactor
+```
+
+---
+
+## Viewing History
+
+List recent conversations with timestamps and message summaries:
+
+```bash
+kunji history
+```
+
+Search across all past answers and discussions using full-text search:
+
+```bash
+kunji history search "docker compose postgres"
+```
+
+---
+
+## Deleting History
+
+To delete a single conversation:
+
+```bash
+kunji history delete <session-id>
+```
+
+To purge all past chat history:
+
+```bash
+kunji history clear
+```
+

@@ -1,0 +1,38 @@
+---
+title: Supported Providers
+description: Overview of AI foundation model providers supported by Kunji.
+---
+
+Kunji connects directly to all major AI model providers using your personal API keys.
+
+| Provider | Popular Models | Free Option? |
+| :--- | :--- | :--- |
+| **[OpenAI](/docs/providers/openai)** | GPT-4o, GPT-4o mini, o1, o3-mini | Paid per token |
+| **[Anthropic](/docs/providers/anthropic)** | Claude 3.5 Sonnet, Claude 3.5 Haiku, Claude 3 Opus | Paid per token |
+| **[Google Gemini](/docs/providers/gemini)** | Gemini 2.0 Flash, Gemini 1.5 Pro | Free tier available |
+| **[Groq](/docs/providers/groq)** | Llama 3.3 70B, DeepSeek R1 Distill, Mixtral | Free tier available |
+| **[Ollama](/docs/providers/ollama)** | Llama 3.2, Qwen 2.5 Coder, Mistral | 100% Free (local) |
+| **[OpenRouter](/docs/providers/openrouter)** | 200+ models across all labs | Free & Paid tiers |
+
+---
+
+## Adding a Provider
+
+To add an API key for any provider:
+
+```bash
+kunji keys add <provider>
+```
+
+To test your saved keys:
+
+```bash
+kunji keys test
+```
+
+To list all configured providers:
+
+```bash
+kunji keys list
+```
+

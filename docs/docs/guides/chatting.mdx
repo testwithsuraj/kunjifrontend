@@ -1,0 +1,63 @@
+---
+title: Interactive Chatting
+description: Master the chat interface, slash commands, multiline editing, and streaming output.
+---
+
+Kunji provides a rich terminal chat experience designed specifically for developers.
+
+## Starting a Chat
+
+To begin chatting:
+
+```bash
+kunji chat
+```
+
+Or pass an initial prompt directly:
+
+```bash
+kunji chat "Explain how React reconciles fiber nodes"
+```
+
+---
+
+## Slash Commands
+
+Type `/` at any prompt to see available commands with auto-completion:
+
+| Command | Action | Example |
+| :--- | :--- | :--- |
+| `/help` | Display all available commands and keyboard shortcuts | `/help` |
+| `/model` | Switch model mid-chat | `/model groq:llama-3.3-70b-versatile` |
+| `/models` | Search models from active providers | `/models claude` |
+| `/system` | View or override the active system prompt | `/system You are a senior Go engineer` |
+| `/cost` | Display token usage and cost for this session | `/cost` |
+| `/file` | Attach a file into the conversation context | `/file src/main.rs` |
+| `/file clear` | Remove attached files | `/file clear` |
+| `/retry` | Re-generate the last assistant answer | `/retry` |
+| `/save` | Export conversation history to Markdown | `/save session.md` |
+| `/new` | Clear context and start a fresh session | `/new` |
+| `/exit` | Exit the chat back to the menu or shell | `/exit` |
+
+---
+
+## Keyboard Shortcuts
+
+- **`Enter`**: Submit prompt.
+- **`Alt+Enter`** or **`Ctrl+J`**: Insert newline without submitting.
+- **`Tab`**: Auto-complete commands, model names, prompt names, and file paths.
+- **`↑` / `↓`**: Navigate previous prompt history.
+- **`Ctrl+C`**: Stop answer streaming immediately.
+- **`Ctrl+D`**: Leave chat session.
+
+---
+
+## Session Export
+
+You can save any chat session as Markdown at any point:
+
+```text
+› /save my-notes.md
+  Saved conversation to my-notes.md
+```
+

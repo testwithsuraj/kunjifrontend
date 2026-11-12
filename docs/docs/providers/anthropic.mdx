@@ -1,0 +1,31 @@
+---
+title: Anthropic
+description: Connect Anthropic Claude models including Claude 3.5 Sonnet and Haiku.
+---
+
+## 1. Get an API Key
+
+Generate an API key from the [Anthropic Console](https://console.anthropic.com/settings/keys).
+
+## 2. Add to Kunji
+
+```bash
+kunji keys add anthropic
+```
+
+Paste your key (`sk-ant-...`).
+
+## 3. Usage
+
+Start chatting with Claude:
+
+```bash
+kunji chat -m anthropic:claude-3-5-sonnet-latest
+```
+
+Or switch anytime inside a chat session:
+
+```text
+› /model anthropic:claude-3-5-haiku-latest
+```
+

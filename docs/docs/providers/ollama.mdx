@@ -1,0 +1,27 @@
+---
+title: Ollama
+description: Connect locally running open-source models with Ollama.
+---
+
+## 1. Start Ollama
+
+Ensure [Ollama](https://ollama.ai) is running locally and you have pulled at least one model:
+
+```bash
+ollama run llama3.2
+```
+
+## 2. Add to Kunji
+
+```bash
+kunji keys add ollama
+```
+
+No API key is required. Kunji connects directly to the local endpoint (`http://localhost:11434`).
+
+## 3. Usage
+
+```bash
+kunji chat -m ollama:llama3.2
+```
+

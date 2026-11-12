@@ -1,0 +1,31 @@
+---
+title: Groq
+description: Ultra-fast LPU inference for open models with a generous free tier.
+---
+
+## 1. Get an API Key
+
+Create a key in the [Groq Console](https://console.groq.com/keys). Groq provides a generous free tier with ultra-fast inference speeds (300+ tokens/sec).
+
+## 2. Add to Kunji
+
+```bash
+kunji keys add groq
+```
+
+Paste your key (`gsk_...`).
+
+## 3. Usage
+
+Start chatting:
+
+```bash
+kunji chat -m groq:llama-3.3-70b-versatile
+```
+
+Or switch models during a chat session:
+
+```text
+› /model groq:deepseek-r1-distill-llama-70b
+```
+

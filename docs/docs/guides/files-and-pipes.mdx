@@ -1,0 +1,60 @@
+---
+title: Files & CLI Pipes
+description: Attach source code files or pipe command output directly into AI prompts.
+---
+
+Kunji integrates smoothly into standard Unix pipelines and supports attaching local files for context.
+
+## Attaching Files
+
+### From the CLI with `-f`
+Attach one or more text files using `-f`:
+
+```bash
+kunji ask -f package.json "Summarize the dependencies used in this project"
+kunji ask -f src/api.py -f src/models.py "How do these two modules interact?"
+```
+
+### Inside an Interactive Chat
+Attach files dynamically during a chat session:
+
+```text
+› /file src/database.go
+  Attached src/database.go (14.2 KB)
+```
+
+Press **Tab** to auto-complete file and directory paths. To clear attachments:
+
+```text
+› /file clear
+  Cleared all attachments
+```
+
+---
+
+## Piping Terminal Output
+
+Pipe logs, diffs, command output, or file streams directly into Kunji:
+
+```bash
+# Debug a failed build
+npm run build 2>&1 | kunji ask "Why did this build fail and how do I fix it?"
+
+# Review uncommitted changes
+git diff | kunji @review
+
+# Analyze recent server logs
+docker logs --tail 100 web | kunji ask "Find any 500 errors and explain what caused them"
+```
+
+---
+
+## Scripting with `--raw`
+
+By default, Kunji streams styled Markdown. In scripts, pass `--raw` to output plain text without formatting or cost headers:
+
+```bash
+commit_msg=$(kunji @commit --raw)
+git commit -m "$commit_msg"
+```
+

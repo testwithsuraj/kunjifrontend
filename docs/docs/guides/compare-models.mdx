@@ -1,0 +1,47 @@
+---
+title: Compare Models
+description: Benchmark speed, output quality, and cost across multiple models side-by-side.
+---
+
+`kunji compare` sends one prompt to multiple AI models in parallel, displaying their answers, latency, and costs side-by-side.
+
+## Running a Comparison
+
+Run `kunji compare` with the models you want to evaluate:
+
+```bash
+kunji compare -m openai:gpt-4o-mini -m groq:llama-3.3-70b-versatile "Write an efficient debounce function in TypeScript"
+```
+
+If you omit the `-m` flags, Kunji prompts you to check off models interactively from your active providers.
+
+---
+
+## Comparison Output
+
+Kunji prints each model's output in distinct panels followed by a summary scorecard:
+
+```text
+=== openai:gpt-4o-mini ===
+[Response text...]
+Tokens: 42 in · 128 out · Cost: $0.0001 · Time: 1.2s
+
+=== groq:llama-3.3-70b-versatile ===
+[Response text...]
+Tokens: 42 in · 134 out · Cost: $0.0001 · Time: 0.3s
+
+=== Summary ===
+Fastest:  groq:llama-3.3-70b-versatile (0.3s)
+Cheapest: openai:gpt-4o-mini ($0.0001)
+```
+
+---
+
+## Comparing with File Context
+
+You can include files in your benchmark comparison:
+
+```bash
+kunji compare -m openai:gpt-4o -m anthropic:claude-3-5-sonnet-latest -f src/auth.py "Audit this code for security vulnerabilities"
+```
+

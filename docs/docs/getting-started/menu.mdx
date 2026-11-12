@@ -1,0 +1,44 @@
+---
+title: Interactive Menu
+description: Learn how to use Kunji's terminal UI without memorizing CLI commands.
+---
+
+Kunji features a terminal user interface that lets you navigate all features using arrow keys, without needing to remember CLI flags.
+
+## Starting the Menu
+
+Run `kunji` in any terminal:
+
+```bash
+kunji
+```
+
+The menu stays active until you explicitly choose **Exit**. When you finish a chat session, Kunji seamlessly returns you to this central hub.
+
+---
+
+## Menu Options
+
+| Menu Item | Description | Direct CLI Equivalent |
+| :--- | :--- | :--- |
+| **Start a new chat** | Opens a fresh conversation with your default model | `kunji chat` |
+| **Continue last chat** | Resumes the conversation from where you left off | `kunji chat -c` |
+| **Saved chats** | Browse and search previous conversations | `kunji history` |
+| **Prompts** | Run or configure saved prompts like `@commit` | `kunji prompts` |
+| **Compare models** | Send one prompt to multiple models side by side | `kunji compare` |
+| **Models** | View available models for each configured provider | `kunji models` |
+| **Providers & Keys** | Add, test, or remove API keys | `kunji keys` |
+| **Usage & Costs** | Check daily and monthly spend metrics | `kunji usage` |
+| **Settings** | Configure default model, daily budgets, and fallback | `kunji config` |
+| **Exit** | Exit Kunji and return to your terminal shell | `Ctrl+D` |
+
+---
+
+## Navigation Shortcuts
+
+- **`↑` / `↓`**: Navigate between menu choices.
+- **`Enter`**: Select an option.
+- **`Esc`** or **`q`**: Back out of a submenu.
+- **`Ctrl+C`**: Cancel the current prompt.
+- **`Ctrl+D`**: Exit Kunji.
+

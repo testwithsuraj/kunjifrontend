@@ -1,0 +1,31 @@
+---
+title: Google Gemini
+description: Connect Google Gemini models with free-tier and pay-as-you-go options.
+---
+
+## 1. Get an API Key
+
+Create a free key in [Google AI Studio](https://aistudio.google.com/apikey).
+
+## 2. Add to Kunji
+
+```bash
+kunji keys add gemini
+```
+
+Paste your key (`AIzaSy...`).
+
+## 3. Usage
+
+Start chatting with Gemini:
+
+```bash
+kunji chat -m gemini:gemini-2.0-flash
+```
+
+Or switch models during a chat session:
+
+```text
+› /model gemini:gemini-1.5-pro
+```
+

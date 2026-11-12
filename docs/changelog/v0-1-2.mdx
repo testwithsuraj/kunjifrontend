@@ -1,0 +1,42 @@
+---
+title: "v0.1.2 — Interactive Menu & Saved Prompts"
+type: changelog
+date: 2026-11-04
+description: "Interactive menu UI, saved prompts (@commit, @explain), local chat history, file attachments, and one-command upgrades."
+pagination: false
+changelog:
+  version: 0.1.2
+  category: Features
+---
+
+<div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "1.5rem" }}>
+  <span style={{ display: "inline-flex", alignItems: "center", backgroundColor: "#2563eb", color: "#ffffff", fontSize: "0.75rem", fontWeight: "600", padding: "0.28rem 0.7rem", borderRadius: "9999px" }}>
+    Latest
+  </span>
+  <span style={{ display: "inline-flex", alignItems: "center", backgroundColor: "rgba(59, 130, 246, 0.12)", color: "#60a5fa", border: "1px solid rgba(59, 130, 246, 0.45)", fontSize: "0.75rem", fontWeight: "600", padding: "0.28rem 0.7rem", borderRadius: "9999px" }}>
+    Features
+  </span>
+</div>
+
+First public release of Kunji with the complete terminal menu interface and workflow automations.
+
+## What's New
+
+- **Menu**: Run `kunji` and use the arrow keys. It stays open until you exit, so you don't need to remember or type commands.
+- **Saved prompts**: `kunji @commit` writes commit messages from your staged changes. `@explain`, `@review`, `@fix`, `@summarize` and `@translate` are built in, and you can add your own.
+- **Chat history**: Every chat is saved on your computer. Continue the last one with `kunji chat -c`, or find old ones with `kunji history search`.
+- **Attach files**: `/file app.py` in a chat, or `kunji ask -f app.py "what does this do?"`. Text files up to 200 KB each.
+- **Easy upgrades**: Kunji notifies you when a new version is out, and `kunji upgrade` installs it automatically.
+- **Official Website**: Documentation, setup guides, and privacy policy at [testwithsuraj.github.io/kunji](https://testwithsuraj.github.io/kunji/).
+
+---
+
+## Install or Upgrade
+
+```bash
+# Upgrade existing install
+kunji upgrade
+
+# Or install fresh with pip
+pip install --upgrade kunji
+```

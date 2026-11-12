@@ -1,0 +1,71 @@
+---
+title: Quickstart
+description: Add your first API key and start chatting with Kunji in under 2 minutes.
+---
+
+This guide gets you chatting with Kunji in about two minutes. You will need an API key from at least one provider.
+
+## Free Key Options
+
+If you don't already have an AI API key, these options have generous free tiers:
+
+| Provider | Free Tier | How to Get a Key |
+| :--- | :--- | :--- |
+| **Groq** | Very fast Llama 3 models | [console.groq.com/keys](https://console.groq.com/keys) |
+| **Google Gemini** | Free tier for Flash & Pro | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
+| **Ollama** | 100% free, runs locally, no key needed | [Ollama Guide](/docs/guides/ollama-local-models) |
+
+---
+
+## First Chat Walkthrough
+
+### 1. Launch Kunji
+
+Run `kunji` without arguments in your terminal:
+
+```bash
+kunji
+```
+
+The first time you start, Kunji launches the interactive onboarding wizard.
+
+### 2. Choose a Provider & Enter Key
+
+Select your provider (e.g. `groq`, `openai`, `gemini`, `anthropic`). Paste your API key when prompted. The key is masked for security and immediately stored in your operating system's keychain.
+
+### 3. Start Chatting
+
+Choose **Start a new chat** from the menu. Type your message and press **Enter**. Responses stream live with performance and cost stats displayed underneath:
+
+```text
+› Explain recursion in one sentence.
+  A function that solves a problem by calling itself on smaller instances of the same problem.
+  llama-3.3-70b-versatile · 18 in · 21 out · <$0.0001 · 0.4s
+```
+
+### 4. Exit the Chat
+
+Type `/exit` or press `Ctrl+D` to return to the interactive menu.
+
+---
+
+## Prefer Command-Line Execution?
+
+You can also run Kunji directly without opening the interactive menu:
+
+```bash
+# Add a provider key
+kunji keys add groq
+
+# Start chatting immediately
+kunji chat
+
+# Ask a one-off question directly
+kunji ask "How do I reverse an array in Python?"
+```
+
+## Next Steps
+
+- Explore slash commands like `/model` and `/file` in [Chatting Guide](/docs/guides/chatting).
+- Review all hotkeys in the [Interactive Menu Guide](/docs/getting-started/menu).
+

@@ -1,0 +1,65 @@
+---
+title: Troubleshooting
+description: Solutions for common installation, PATH, keychain, and API connection issues.
+---
+
+When encountering issues, your first step should always be:
+
+```bash
+kunji doctor
+```
+
+`kunji doctor` verifies your environment, permissions, keychain accessibility, and provider credentials.
+
+---
+
+## Installation & PATH Issues
+
+### `'kunji' is not recognized as an internal or external command`
+Kunji was installed into Python's `Scripts` directory, which is missing from your system `PATH`.
+
+You can always run Kunji directly through Python:
+
+```bash
+python -m kunji
+```
+
+**Permanent Windows Fix**:
+1. Run `python -m pip show -f kunji` to find the directory (typically `C:\Users\<user>\AppData\Local\Programs\Python\Python31x\Scripts`).
+2. Add that `Scripts` directory to your user `PATH` environment variable.
+
+### `'pip' is not recognized`
+Run pip through Python explicitly:
+
+```bash
+python -m pip install kunji
+```
+
+### Linux: `error: externally-managed-environment`
+Debian and Ubuntu 23+ restrict global pip installs. Use `pipx`:
+
+```bash
+sudo apt install pipx
+pipx install kunji
+```
+
+---
+
+## API & Provider Errors
+
+### `401 Unauthorized / Invalid API Key`
+The saved key is invalid, revoked, or has insufficient credits.
+- Verify your billing and key on the provider's console.
+- Re-add the key with `kunji keys add <provider>`.
+- Test credentials with `kunji keys test`.
+
+### `429 Rate Limit Exceeded`
+You have hit your provider's rate limit or monthly credit ceiling.
+- Wait for the rate limit window to reset.
+- Set an automatic fallback model: `kunji config set fallback groq:llama-3.3-70b-versatile`.
+
+### `Keychain Access Denied / Error`
+If running on a Linux headless server without a desktop environment (GNOME Keyring / KWallet):
+- Export your API key as an environment variable (e.g. `export OPENAI_API_KEY="sk-..."`).
+- Kunji automatically checks environment variables when no system keychain is present.
+

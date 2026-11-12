@@ -1,0 +1,54 @@
+---
+title: "Introduction"
+description: "What is Kunji, how it works, and why developers choose terminal AI."
+---
+
+**Kunji** is a free, open-source terminal client that lets you chat with modern AI models from OpenAI, Anthropic, Google, Groq, OpenRouter, and local Ollama using **your own API keys**.
+
+*Kunji (कुंजी) means "key" in Hindi.*
+
+You pay each AI provider directly per token. Kunji never sees your bill, your API keys, or your conversation data.
+
+```bash
+pip install kunji
+kunji
+```
+
+---
+
+## Why Use Kunji?
+
+- **Direct Provider Connection**: Prompts travel over encrypted HTTPS straight from your terminal to the AI provider. No third-party proxy servers or analytics in between.
+- **Pay Per Token, Not Per Month**: Instead of paying \$20/month per subscription, pay strictly for the tokens you generate. Occasional users often spend less than \$1/month.
+- **Switch Models Mid-Conversation**: Start a conversation with GPT-4o, then switch mid-chat to Claude 3.5 Sonnet using `/model` without retyping your prompt or context.
+- **Built-in Cost & Token Meter**: Every single answer displays input tokens, output tokens, total latency, and dollar cost calculated in real time.
+- **Developer Workflows**: One-word saved prompts (`kunji @commit`, `@explain`, `@review`), piping command outputs, file attachments (`/file`), and persistent chat history.
+
+---
+
+## Architectural Model
+
+```
+you ──► kunji (running on your computer) ──► AI Provider (OpenAI, Anthropic, etc.)
+          │
+          └── Keys in native OS keychain (Windows Credential Manager / macOS Keychain)
+          └── Chat history & configuration in local files
+```
+
+There are no intermediary Kunji servers. Your credentials are never stored in plain-text config files.
+
+---
+
+## Next Steps
+
+<CardGroup cols={3}>
+  <Card title="Installation" href="/docs/getting-started/installation" icon="download">
+    Install on Windows, macOS, or Linux using pip, pipx, or standalone binaries.
+  </Card>
+  <Card title="Quickstart" href="/docs/getting-started/quickstart" icon="rocket">
+    Configure your first provider API key and start chatting in 2 minutes.
+  </Card>
+  <Card title="Interactive Menu" href="/docs/getting-started/menu" icon="terminal">
+    Explore the arrow-key terminal interface without memorizing commands.
+  </Card>
+</CardGroup>

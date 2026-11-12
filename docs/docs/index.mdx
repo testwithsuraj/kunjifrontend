@@ -1,0 +1,61 @@
+---
+title: "Documentation Overview"
+description: "Learn to use Kunji, the free open-source terminal app for chatting with OpenAI, Anthropic, Gemini, Groq, Ollama and more using your own API keys."
+sidebar:
+  hidden: true
+---
+
+Welcome to the **Kunji** Documentation!
+
+*Kunji (कुंजी) means "key" in Hindi.*
+
+Kunji is a free, open-source terminal client that lets you chat with any modern AI model using **your own API keys**. You pay each AI provider directly per token — with zero monthly subscription lock-ins, zero tracking, and no intermediary servers.
+
+```bash
+pip install kunji
+kunji
+```
+
+---
+
+## Core Pillars
+
+<CardGroup cols={2}>
+  <Card title="Chat With Any Model" icon="bot">
+    Connect to OpenAI, Anthropic, Gemini, Groq, OpenRouter, DeepSeek, Mistral, xAI, Together AI, or local Ollama models. Switch models mid-chat with `/model`.
+  </Card>
+  <Card title="Real-Time Cost Metering" icon="badge-dollar-sign">
+    See tokens, latency, and exact cost under every single answer. Enforce daily budgets that warn at 80% and stop at 100%.
+  </Card>
+  <Card title="Zero Intermediary Servers" icon="shield-check">
+    API keys are stored securely in your OS keychain (Windows Credential Manager, macOS Keychain, Linux Secret Service). Prompts go straight to the provider.
+  </Card>
+  <Card title="Built for Daily Developer Flow" icon="terminal">
+    One-word saved prompts like `kunji @commit`, persistent chat history, file attachments, and pipes for shell scripts.
+  </Card>
+</CardGroup>
+
+---
+
+## Explore by Category
+
+<CardGroup cols={3}>
+  <Card title="Getting Started" href="/docs/getting-started" icon="rocket">
+    Introduction, installation guides, quickstart walkthrough, and menu navigation.
+  </Card>
+  <Card title="Guides & Workflows" href="/docs/guides/chatting" icon="book-open">
+    Interactive chatting, mid-conversation model switching, saved prompts, and Ollama setup.
+  </Card>
+  <Card title="Providers" href="/docs/providers" icon="cpu">
+    API key setup guides for OpenAI, Anthropic Claude, Google Gemini, Groq, and Ollama.
+  </Card>
+  <Card title="Cost & Security" href="/docs/concepts/costs-and-budgets" icon="coins">
+    How live cost calculation, budget limits, and local keychain encryption protect you.
+  </Card>
+  <Card title="Command Reference" href="/docs/reference/chat-commands" icon="code">
+    Complete reference of slash commands, CLI flags, configuration files, and shortcuts.
+  </Card>
+  <Card title="Troubleshooting" href="/docs/help/troubleshooting" icon="help-circle">
+    Fix PATH issues, Python launcher errors, and keychain access problems.
+  </Card>
+</CardGroup>

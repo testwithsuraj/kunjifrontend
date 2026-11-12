@@ -1,0 +1,36 @@
+---
+title: Privacy & Security
+description: How Kunji secures API keys in your OS keychain with zero tracking or intermediary servers.
+---
+
+Kunji is built with a **direct-to-provider** security model. Your API keys and prompts go exclusively to the provider you select.
+
+## Key Storage in OS Keychain
+
+Kunji **never** saves raw API keys in plain-text configuration files. Instead, keys are stored in your operating system's native encrypted credential store:
+
+- **Windows**: Windows Credential Manager
+- **macOS**: Apple Keychain
+- **Linux**: Secret Service API (GNOME Keyring or KWallet)
+
+Keys are masked in the terminal (`sk-ant••••••••3f9a`), tested with the provider before storage, and stripped from any error messages.
+
+---
+
+## Zero Telemetry & Intermediaries
+
+```
+you ──► kunji (on your computer) ──► the AI provider you choose
+          │
+          └── keys in your OS keychain, history and costs in local files
+```
+
+| Data | Destination | Can it be disabled? |
+| :--- | :--- | :--- |
+| **Prompts & Files** | Sent only to the AI provider you choose | Direct connection |
+| **API Keys** | Sent only to the corresponding provider over HTTPS | Direct connection |
+| **Version Check** | Queries PyPI at most once daily | `kunji config set updates.check false` |
+| **Pricing Catalog** | Downloads public price lists once daily | `kunji config set network.catalog false` |
+
+Kunji has no tracking servers, no telemetry, and no analytics collection.
+

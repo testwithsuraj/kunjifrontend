@@ -1,0 +1,39 @@
+---
+title: Chat Commands
+description: Complete reference of in-chat slash commands and keyboard shortcuts.
+---
+
+These commands can be typed inside any active `kunji chat` session:
+
+## Slash Commands
+
+| Command | Arguments | Description |
+| :--- | :--- | :--- |
+| **`/help`** | — | Show the help screen with all commands and hotkeys |
+| **`/model`** | `<name>` | Switch the active model (e.g. `/model groq:llama-3.3-70b-versatile`) |
+| **`/models`** | `[filter]` | Search available models for the current provider |
+| **`/system`** | `[prompt]` | View or update the system prompt for the current session |
+| **`/cost`** | — | View session and today's accumulated token count & spend |
+| **`/file`** | `<path>` | Attach a text file (up to 200 KB) into the conversation |
+| **`/file clear`** | — | Detach all attached files |
+| **`/prompts`** | — | List all built-in and user-defined prompts |
+| **`@name`** | `[text]` | Invoke a saved prompt (e.g. `@explain this error`) |
+| **`/history`** | `[query]` | View recent conversations or search past answers |
+| **`/retry`** | — | Regenerate the last assistant response |
+| **`/save`** | `[file.md]` | Export the current conversation to a Markdown file |
+| **`/new`**, **`/clear`** | — | Clear conversational context and start fresh |
+| **`/exit`**, **`/quit`** | — | Exit chat and return to the menu or shell |
+
+---
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+| :--- | :--- |
+| **`Enter`** | Submit message |
+| **`Alt+Enter`** / **`Ctrl+J`** | Insert newline without submitting |
+| **`Tab`** | Autocomplete commands, models, prompts, and file paths |
+| **`↑` / `↓`** | Cycle through previously entered inputs |
+| **`Ctrl+C`** | Interrupt current answer generation |
+| **`Ctrl+D`** | Exit chat |
+

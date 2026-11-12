@@ -1,0 +1,51 @@
+---
+title: "ChatGPT API vs Plus: Is the API Cheaper?"
+type: blog
+date: 2026-11-10
+description: "A practical cost comparison between ChatGPT Plus ($20/month) and paying per token with the API."
+mode: center
+pagination: false
+---
+
+A ChatGPT Plus subscription costs **\$20 every month** (plus tax). For heavy users who run dozens of long prompts every day, it's a solid deal.
+
+However, for developers, occasional question-askers, or anyone working from a terminal, **the API is almost always dramatically cheaper**.
+
+---
+
+### How API Pricing Works
+
+With the API, you don't pay a fixed monthly subscription. You only pay for the exact tokens (words and characters) you send and receive:
+
+| Model | Input (per 1M tokens) | Output (per 1M tokens) | Typical Chat Cost |
+| :--- | :--- | :--- | :--- |
+| **GPT-4o mini** | \$0.15 | \$0.60 | < \$0.0002 / answer |
+| **GPT-4o** | \$2.50 | \$10.00 | ~\$0.005 / answer |
+| **Claude 3.5 Sonnet** | \$3.00 | \$15.00 | ~\$0.007 / answer |
+| **Groq Llama 3.3 70B** | Free tier / \$0.59 | \$0.79 | < \$0.0001 / answer |
+
+---
+
+### Real-World Monthly Scenarios
+
+#### Scenario 1: Occasional Coding Queries (5 queries / day)
+- ~150 queries per month.
+- Using **GPT-4o mini** or **Groq Llama 3.3 70B**:
+- **Total monthly cost: \$0.15 to \$0.40**.
+- *Savings vs Plus: \$19.60+ every month (over 98% savings).*
+
+#### Scenario 2: Active Developer (25 queries / day)
+- ~750 queries per month.
+- Using a mix of **GPT-4o** for architecture and **Claude 3.5 Sonnet** for code generation:
+- **Total monthly cost: \$3.50 to \$6.00**.
+- *Savings vs Plus: \$14.00+ every month.*
+
+---
+
+### How Kunji Keeps You in Control
+
+Kunji was designed specifically to maximize these savings while giving you complete peace of mind:
+
+1. **Live Cost Meter**: Prints the exact tokens and dollar cost under every single answer.
+2. **Hard Spending Limits**: Set `kunji config set budget.daily 1.50`. Kunji displays an alert at 80% and blocks paid API calls at 100%.
+3. **Model Flexibility**: Use `/model` to switch between budget models (`gpt-4o-mini`, `gemini-2.0-flash`) and heavyweight reasoning models (`claude-3-5-sonnet`, `o1`) without opening a browser.
