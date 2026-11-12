@@ -1,13 +1,11 @@
 import { defineConfig } from "blume";
-import { node } from "blume/deploy";
+import { vercel } from "blume/deploy";
 
 export default defineConfig({
   title: "Kunji",
   description: "Your keys. Every AI model. One terminal.",
 
-  deployment: node({
-    site: "http://localhost:4321",
-  }),
+  deployment: vercel(),
 
   feedback: false,
 
