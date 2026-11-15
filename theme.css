@@ -1,12 +1,12 @@
 /* Custom Theme Overrides for Kunji Docs */
 
 /* Widen left column so "November 2026" fits on one line */
-div.not-prose section {
+div.not-prose > section[aria-label] {
   grid-template-columns: 8.5rem minmax(0, 1fr) !important;
 }
 
 /* Prepend month before the existing year text, aligned at the top */
-div.not-prose section h2 {
+div.not-prose > section[aria-label] h2 {
   display: block !important;
   padding-top: 0.75rem !important;
   margin-top: 0 !important;
@@ -17,21 +17,21 @@ div.not-prose section h2 {
   white-space: nowrap !important;
 }
 
-div.not-prose section h2::before {
+div.not-prose > section[aria-label] h2::before {
   content: "November ";
 }
 
-div.not-prose section h2::after {
+div.not-prose > section[aria-label] h2::after {
   content: none !important;
 }
 
 /* Hide date tags on the right of changelog rows */
-div.not-prose section ul li a time {
+div.not-prose > section[aria-label] ul li a time {
   display: none !important;
 }
 
 /* Latest Badge on the newest release entry */
-div.not-prose section:first-of-type ul li:first-of-type a > span:first-child::after {
+div.not-prose > section[aria-label]:first-of-type ul li:first-of-type a > span:first-child::after {
   content: "Latest";
   display: inline-flex;
   align-items: center;
@@ -49,7 +49,7 @@ div.not-prose section:first-of-type ul li:first-of-type a > span:first-child::af
 }
 
 /* Category Badge (Features, Release) matching padding and style */
-div.not-prose section ul li a > span.rounded-full {
+div.not-prose > section[aria-label] ul li a > span.rounded-full {
   display: inline-flex;
   align-items: center;
   line-height: 1 !important;
@@ -62,8 +62,16 @@ div.not-prose section ul li a > span.rounded-full {
   color: #60a5fa !important;
 }
 
-:root[data-theme="light"] div.not-prose section ul li a > span.rounded-full {
+:root[data-theme="light"] div.not-prose > section[aria-label] ul li a > span.rounded-full {
   border: 1px solid rgba(37, 99, 235, 0.35) !important;
   background-color: rgba(37, 99, 235, 0.08) !important;
   color: #1d4ed8 !important;
+}
+
+/* CardGroup `cols`: the generated arbitrary grid utility is missing from the
+   built stylesheet, so card groups collapsed to one column. Restore it here. */
+@media (min-width: 40rem) {
+  .not-prose.grid[style*="--blume-cols"] {
+    grid-template-columns: repeat(var(--blume-cols), minmax(0, 1fr));
+  }
 }

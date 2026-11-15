@@ -1,66 +1,259 @@
 ---
-title: Kunji - Your Keys. Every AI Model. One Terminal.
-description: The free, open-source terminal client for OpenAI, Anthropic, Gemini, Groq, Ollama and more using your own API keys.
+title: Kunji — Your Keys. Every AI Model. One Terminal.
+description: The free, open-source terminal client for OpenAI, Anthropic, Gemini, Groq, OpenRouter and local Ollama models — using your own API keys, with live cost tracking and zero telemetry.
 mode: custom
 ---
 
-<div style={{ textAlign: "center", padding: "4rem 1rem 3rem" }}>
-  <div style={{ display: "inline-block", padding: "0.25rem 0.85rem", borderRadius: "9999px", background: "rgba(255,255,255,0.06)", fontSize: "0.875rem", marginBottom: "1.5rem", border: "1px solid rgba(255,255,255,0.12)" }}>
-    ⚡ Free & Open-Source AI Terminal Client
+<div className="not-prose mx-auto w-full max-w-6xl">
+
+{/* ───────────────────────── Hero ───────────────────────── */}
+
+<section className="flex flex-col items-center px-2 pt-10 pb-14 text-center sm:pt-20 sm:pb-20">
+  <a href="/changelog/v0-1-2" className="group mb-7 inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-background py-1 pr-3 pl-1 text-xs text-muted-foreground no-underline! transition-colors hover:border-accent hover:text-foreground">
+    <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 font-medium text-accent-foreground">New</span>
+    <span className="truncate">v0.1.2<span className="hidden sm:inline"> — Interactive menu &amp; saved prompts</span><span className="sm:hidden"> is out</span></span>
+    <Icon icon="arrow-right" size={12} />
+  </a>
+  <h1 className="max-w-4xl font-display text-4xl font-semibold tracking-tighter text-balance text-foreground sm:text-6xl sm:leading-[1.05]">Your keys. Every AI model.<br className="hidden sm:block" /> One terminal.</h1>
+  <p className="mt-6 max-w-2xl text-base text-pretty text-muted-foreground sm:text-lg">Kunji is a free, open-source terminal client for OpenAI, Anthropic, Gemini, Groq, OpenRouter and local Ollama models. Bring your own API keys, pay providers directly per token, and see exactly what every answer costs.</p>
+  <div className="mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+    <a href="/docs/getting-started/quickstart" className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-blume bg-action px-5 text-sm font-medium text-action-foreground no-underline! transition-opacity hover:opacity-90 sm:w-auto">Get started <Icon icon="arrow-right" size={14} /></a>
+    <a href="https://github.com/testwithsuraj/kunji" className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-blume border border-border bg-background px-5 text-sm font-medium text-foreground no-underline! transition-colors hover:bg-muted sm:w-auto"><Icon icon="github" size={15} /> Star on GitHub</a>
   </div>
-  <h1 style={{ fontSize: "3.25rem", fontWeight: "800", letterSpacing: "-0.03em", lineHeight: "1.15", marginBottom: "1.25rem" }}>
-    Your keys. Every AI model.<br />One terminal.
-  </h1>
-  <p style={{ fontSize: "1.25rem", color: "var(--color-text-muted, #999)", maxWidth: "620px", margin: "0 auto 2.5rem", lineHeight: "1.6" }}>
-    Chat with OpenAI, Anthropic, Gemini, Groq, OpenRouter, and local Ollama models directly from your command line. Pay only for what you use. Zero tracking.
-  </p>
-  <div style={{ display: "flex", justifyContent: "center", gap: "1rem", flexWrap: "wrap", marginBottom: "3rem" }}>
-    <a href="/docs/getting-started" style={{ padding: "0.75rem 1.5rem", borderRadius: "0.5rem", background: "var(--color-primary, #fff)", color: "#000", fontWeight: "600", textDecoration: "none" }}>
-      Get Started →
+  <div className="mt-8 flex w-full justify-center">
+    <InstallCommand />
+  </div>
+  <p className="mt-4 text-xs text-muted-foreground">Windows, macOS &amp; Linux · Sets up Python for you · <a href="/docs/getting-started/installation" className="text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground">Other install options</a></p>
+</section>
+
+{/* ───────────────────────── Terminal preview ───────────────────────── */}
+
+<section className="px-0 pb-16 sm:pb-24">
+  <div className="relative mx-auto max-w-4xl">
+    <div aria-hidden="true" className="pointer-events-none absolute -inset-x-10 -top-10 -bottom-10 -z-10 rounded-[3rem] bg-accent/10 blur-3xl"></div>
+    <div className="overflow-hidden rounded-blume border border-border bg-code shadow-xl shadow-black/5">
+      <div className="flex items-center gap-2 border-b border-border px-4 py-3">
+        <span className="size-2.5 rounded-full bg-foreground/15"></span>
+        <span className="size-2.5 rounded-full bg-foreground/15"></span>
+        <span className="size-2.5 rounded-full bg-foreground/15"></span>
+        <span className="ml-3 font-mono text-xs text-muted-foreground">~/projects/api — kunji chat</span>
+      </div>
+      <div className="overflow-x-auto px-5 py-5 font-mono text-[13px] leading-6 sm:px-6 sm:text-sm">
+        <div className="whitespace-pre text-foreground"><span className="text-accent">›</span> Explain recursion in one sentence.</div>
+        <div className="whitespace-pre text-foreground/90">  A function that solves a problem by calling itself on smaller</div>
+        <div className="whitespace-pre text-foreground/90">  instances of the same problem.</div>
+        <div className="whitespace-pre text-muted-foreground">  llama-3.3-70b-versatile · 18 in · 21 out · <span className="text-emerald-600 dark:text-emerald-400">{"<$0.0001"}</span> · 0.4s</div>
+        <div className="mt-4 whitespace-pre text-foreground"><span className="text-accent">›</span> /model anthropic:claude-3-5-sonnet-latest</div>
+        <div className="whitespace-pre text-muted-foreground">  Switched to anthropic:claude-3-5-sonnet-latest</div>
+        <div className="mt-4 whitespace-pre text-foreground"><span className="text-accent">›</span> /file src/database.go</div>
+        <div className="whitespace-pre text-muted-foreground">  Attached src/database.go (14.2 KB)</div>
+        <div className="mt-4 whitespace-pre text-foreground"><span className="text-accent">›</span> Where could this leak connections?<span className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-foreground/70"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ───────────────────────── Providers ───────────────────────── */}
+
+<section className="border-t border-border py-12">
+  <p className="text-center text-xs font-medium tracking-widest text-muted-foreground uppercase">Works with the models you already use</p>
+  <div className="mt-7 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-lg font-semibold tracking-tight text-foreground/70">
+    <a href="/docs/providers/openai" className="text-inherit no-underline! transition-colors hover:text-foreground">OpenAI</a>
+    <a href="/docs/providers/anthropic" className="text-inherit no-underline! transition-colors hover:text-foreground">Anthropic</a>
+    <a href="/docs/providers/gemini" className="text-inherit no-underline! transition-colors hover:text-foreground">Gemini</a>
+    <a href="/docs/providers/groq" className="text-inherit no-underline! transition-colors hover:text-foreground">Groq</a>
+    <a href="/docs/providers/openrouter" className="text-inherit no-underline! transition-colors hover:text-foreground">OpenRouter</a>
+    <a href="/docs/providers/ollama" className="text-inherit no-underline! transition-colors hover:text-foreground">Ollama</a>
+  </div>
+  <p className="mt-6 text-center text-sm text-muted-foreground">Plus DeepSeek, Mistral, xAI, Together AI and 200+ models via OpenRouter.</p>
+</section>
+
+{/* ───────────────────────── Features ───────────────────────── */}
+
+<section className="border-t border-border py-16 sm:py-20">
+  <div className="mx-auto max-w-2xl text-center">
+    <p className="text-sm font-medium text-accent">Why Kunji</p>
+    <h2 className="mt-2 font-display text-3xl font-semibold tracking-tighter text-foreground sm:text-4xl">Everything you need. Nothing between you and the model.</h2>
+    <p className="mt-4 text-muted-foreground">No subscriptions, no middleman servers, no telemetry — just a fast terminal client that respects your keys and your budget.</p>
+  </div>
+  <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-blume border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+    <a href="/docs/guides/models" className="group block bg-background p-6 no-underline! transition-colors hover:bg-muted/50">
+      <div className="mb-4 inline-flex size-9 items-center justify-center rounded-blume border border-border text-accent"><Icon icon="bot" size={18} /></div>
+      <h3 className="font-medium text-foreground">Every model, one interface</h3>
+      <p className="mt-2 text-sm leading-6 text-muted-foreground">Chat with any provider and switch models mid-conversation with <code className="font-mono text-[0.85em] text-foreground">/model</code> — your context comes along.</p>
     </a>
-    <a href="/docs/getting-started/quickstart" style={{ padding: "0.75rem 1.5rem", borderRadius: "0.5rem", background: "rgba(255,255,255,0.08)", color: "#fff", fontWeight: "600", textDecoration: "none", border: "1px solid rgba(255,255,255,0.15)" }}>
-      Quickstart (2 min)
+    <a href="/docs/concepts/costs-and-budgets" className="group block bg-background p-6 no-underline! transition-colors hover:bg-muted/50">
+      <div className="mb-4 inline-flex size-9 items-center justify-center rounded-blume border border-border text-accent"><Icon icon="badge-dollar-sign" size={18} /></div>
+      <h3 className="font-medium text-foreground">Live cost meter</h3>
+      <p className="mt-2 text-sm leading-6 text-muted-foreground">Tokens, latency and the exact dollar cost under every answer. Daily budgets warn at 80% and stop at 100%.</p>
+    </a>
+    <a href="/docs/concepts/privacy-and-security" className="group block bg-background p-6 no-underline! transition-colors hover:bg-muted/50">
+      <div className="mb-4 inline-flex size-9 items-center justify-center rounded-blume border border-border text-accent"><Icon icon="shield-check" size={18} /></div>
+      <h3 className="font-medium text-foreground">Keys in your OS keychain</h3>
+      <p className="mt-2 text-sm leading-6 text-muted-foreground">Never stored in plain text. Prompts go straight to the provider you choose — no intermediary servers, no analytics.</p>
+    </a>
+    <a href="/docs/guides/saved-prompts" className="group block bg-background p-6 no-underline! transition-colors hover:bg-muted/50">
+      <div className="mb-4 inline-flex size-9 items-center justify-center rounded-blume border border-border text-accent"><Icon icon="git-commit-horizontal" size={18} /></div>
+      <h3 className="font-medium text-foreground">Saved prompts</h3>
+      <p className="mt-2 text-sm leading-6 text-muted-foreground"><code className="font-mono text-[0.85em] text-foreground">@commit</code>, <code className="font-mono text-[0.85em] text-foreground">@review</code>, <code className="font-mono text-[0.85em] text-foreground">@fix</code>, <code className="font-mono text-[0.85em] text-foreground">@tests</code> and more built in — or add your own one-word workflows.</p>
+    </a>
+    <a href="/docs/guides/files-and-pipes" className="group block bg-background p-6 no-underline! transition-colors hover:bg-muted/50">
+      <div className="mb-4 inline-flex size-9 items-center justify-center rounded-blume border border-border text-accent"><Icon icon="terminal" size={18} /></div>
+      <h3 className="font-medium text-foreground">Files &amp; Unix pipes</h3>
+      <p className="mt-2 text-sm leading-6 text-muted-foreground">Attach files with <code className="font-mono text-[0.85em] text-foreground">-f</code>, pipe logs and diffs straight in, and script it all with <code className="font-mono text-[0.85em] text-foreground">--raw</code> output.</p>
+    </a>
+    <a href="/docs/guides/ollama-local-models" className="group block bg-background p-6 no-underline! transition-colors hover:bg-muted/50">
+      <div className="mb-4 inline-flex size-9 items-center justify-center rounded-blume border border-border text-accent"><Icon icon="cpu" size={18} /></div>
+      <h3 className="font-medium text-foreground">Free local AI</h3>
+      <p className="mt-2 text-sm leading-6 text-muted-foreground">Run Llama, Qwen 2.5 Coder and Mistral locally with Ollama — offline, private, and with no API fees.</p>
     </a>
   </div>
+</section>
+
+{/* ───────────────────────── How it works ───────────────────────── */}
+
+<section className="border-t border-border py-16 sm:py-20">
+  <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-16">
+    <div>
+      <p className="text-sm font-medium text-accent">Quickstart</p>
+      <h2 className="mt-2 font-display text-3xl font-semibold tracking-tighter text-foreground sm:text-4xl">Chatting in under two minutes.</h2>
+      <p className="mt-4 text-muted-foreground">Run the installer, add a key from any provider — Groq and Gemini have free tiers, Ollama needs none — and start asking.</p>
+      <a href="/docs/getting-started/quickstart" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent no-underline! hover:underline!">Read the quickstart <Icon icon="arrow-right" size={14} /></a>
+    </div>
+    <ol className="m-0 list-none space-y-0 p-0">
+      <li className="relative border-l border-border pb-10 pl-8">
+        <span className="absolute -left-3 top-0 inline-flex size-6 items-center justify-center rounded-full border border-border bg-background font-mono text-xs text-foreground">1</span>
+        <h3 className="font-medium text-foreground">Install Kunji</h3>
+        <p className="mt-1 text-sm text-muted-foreground">One command. The installer sets up everything Kunji needs, Python included.</p>
+        <div className="mt-3 overflow-hidden rounded-blume border border-border bg-code font-mono text-sm text-foreground">
+          <div className="border-b border-border px-4 pt-2.5 pb-1 font-sans text-xs text-muted-foreground">macOS / Linux</div>
+          <div className="overflow-x-auto whitespace-pre px-4 pt-1 pb-3"><span className="select-none text-muted-foreground">$ </span>curl -fsSL <span>https</span>://kunji.iamsuraj.me/install.sh | sh</div>
+          <div className="border-y border-border px-4 pt-2.5 pb-1 font-sans text-xs text-muted-foreground">Windows (PowerShell)</div>
+          <div className="overflow-x-auto whitespace-pre px-4 pt-1 pb-3"><span className="select-none text-muted-foreground">PS&gt; </span>irm <span>https</span>://kunji.iamsuraj.me/install.ps1 | iex</div>
+        </div>
+      </li>
+      <li className="relative border-l border-border pb-10 pl-8">
+        <span className="absolute -left-3 top-0 inline-flex size-6 items-center justify-center rounded-full border border-border bg-background font-mono text-xs text-foreground">2</span>
+        <h3 className="font-medium text-foreground">Add a provider key</h3>
+        <p className="mt-1 text-sm text-muted-foreground">Keys are tested, masked, and stored in your OS keychain.</p>
+        <div className="whitespace-pre mt-3 overflow-x-auto rounded-blume border border-border bg-code px-4 py-3 font-mono text-sm text-foreground"><span className="select-none text-muted-foreground">$ </span>kunji keys add groq</div>
+      </li>
+      <li className="relative border-l border-transparent pl-8">
+        <span className="absolute -left-3 top-0 inline-flex size-6 items-center justify-center rounded-full bg-accent font-mono text-xs text-accent-foreground">3</span>
+        <h3 className="font-medium text-foreground">Start chatting</h3>
+        <p className="mt-1 text-sm text-muted-foreground">Open the interactive menu, or ask a one-off question.</p>
+        <div className="whitespace-pre mt-3 overflow-x-auto rounded-blume border border-border bg-code px-4 py-3 font-mono text-sm text-foreground"><span className="select-none text-muted-foreground">$ </span>kunji ask "How do I reverse an array in Python?"</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+{/* ───────────────────────── Workflows ───────────────────────── */}
+
+<section className="border-t border-border py-16 sm:py-20">
+  <div className="mx-auto max-w-2xl text-center">
+    <p className="text-sm font-medium text-accent">Built for your daily flow</p>
+    <h2 className="mt-2 font-display text-3xl font-semibold tracking-tighter text-foreground sm:text-4xl">Fits right into the shell you already live in.</h2>
+  </div>
+  <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
+    <div className="flex flex-col overflow-hidden rounded-blume border border-border bg-background">
+      <div className="p-5">
+        <h3 className="font-medium text-foreground">Write commit messages</h3>
+        <p className="mt-1.5 text-sm text-muted-foreground">Drafts a conventional commit from your staged diff.</p>
+      </div>
+      <div className="whitespace-pre mt-auto overflow-x-auto border-t border-border bg-code px-5 py-4 font-mono text-[13px] leading-6 text-foreground"><div>git add .</div><div>git commit -m "$(kunji @commit --raw)"</div></div>
+    </div>
+    <div className="flex flex-col overflow-hidden rounded-blume border border-border bg-background">
+      <div className="p-5">
+        <h3 className="font-medium text-foreground">Debug failing builds</h3>
+        <p className="mt-1.5 text-sm text-muted-foreground">Pipe any command's output straight into a prompt.</p>
+      </div>
+      <div className="whitespace-pre mt-auto overflow-x-auto border-t border-border bg-code px-5 py-4 font-mono text-[13px] leading-6 text-foreground"><div>npm run build 2&gt;&amp;1 {"\\"}</div><div>  | kunji ask "Why did this fail?"</div></div>
+    </div>
+    <div className="flex flex-col overflow-hidden rounded-blume border border-border bg-background">
+      <div className="p-5">
+        <h3 className="font-medium text-foreground">Review before you push</h3>
+        <p className="mt-1.5 text-sm text-muted-foreground">Audit diffs for bugs, edge cases and style.</p>
+      </div>
+      <div className="whitespace-pre mt-auto overflow-x-auto border-t border-border bg-code px-5 py-4 font-mono text-[13px] leading-6 text-foreground"><div>git diff | kunji @review</div><div>kunji @tests -f utils.py</div></div>
+    </div>
+  </div>
+</section>
+
+{/* ───────────────────────── Privacy ───────────────────────── */}
+
+<section className="border-t border-border py-16 sm:py-20">
+  <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <p className="text-sm font-medium text-accent">Private by design</p>
+      <h2 className="mt-2 font-display text-3xl font-semibold tracking-tighter text-foreground sm:text-4xl">Your prompts go to one place: the provider you chose.</h2>
+      <p className="mt-4 text-muted-foreground">Kunji runs entirely on your machine. Chat history and cost logs stay in local files, and there's no tracking server to send them to.</p>
+      <ul className="mt-6 space-y-3 p-0 text-sm text-foreground">
+        <li className="flex list-none items-start gap-3"><span className="mt-0.5 text-accent"><Icon icon="key-round" size={16} /></span><span>Keys in Windows Credential Manager, macOS Keychain or Linux Secret Service</span></li>
+        <li className="flex list-none items-start gap-3"><span className="mt-0.5 text-accent"><Icon icon="eye-off" size={16} /></span><span>Masked in the terminal and stripped from error messages</span></li>
+        <li className="flex list-none items-start gap-3"><span className="mt-0.5 text-accent"><Icon icon="wifi-off" size={16} /></span><span>Zero telemetry — update and pricing checks can be switched off</span></li>
+      </ul>
+      <a href="/docs/concepts/privacy-and-security" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent no-underline! hover:underline!">How Kunji keeps your data safe <Icon icon="arrow-right" size={14} /></a>
+    </div>
+    <div className="rounded-blume border border-border bg-muted/40 p-6 sm:p-8">
+      <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+        <div className="flex-1 rounded-blume border border-border bg-background p-4 text-center">
+          <div className="mx-auto mb-2 inline-flex text-muted-foreground"><Icon icon="user" size={18} /></div>
+          <div className="text-sm font-medium text-foreground">You</div>
+        </div>
+        <div className="flex justify-center text-muted-foreground sm:block"><span className="rotate-90 sm:rotate-0 inline-flex"><Icon icon="arrow-right" size={16} /></span></div>
+        <div className="flex-1 rounded-blume border border-accent bg-background p-4 text-center">
+          <div className="mx-auto mb-2 inline-flex text-accent"><Icon icon="terminal" size={18} /></div>
+          <div className="text-sm font-medium text-foreground">Kunji</div>
+          <div className="mt-0.5 text-xs text-muted-foreground">on your computer</div>
+        </div>
+        <div className="flex justify-center text-muted-foreground sm:block"><span className="rotate-90 sm:rotate-0 inline-flex"><Icon icon="arrow-right" size={16} /></span></div>
+        <div className="flex-1 rounded-blume border border-border bg-background p-4 text-center">
+          <div className="mx-auto mb-2 inline-flex text-muted-foreground"><Icon icon="cloud" size={18} /></div>
+          <div className="text-sm font-medium text-foreground">AI provider</div>
+          <div className="mt-0.5 text-xs text-muted-foreground">over HTTPS</div>
+        </div>
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
+        <div className="rounded-blume border border-dashed border-border bg-background px-3 py-2.5 text-muted-foreground"><span className="font-medium text-foreground">Stays local:</span> keys, history, costs</div>
+        <div className="rounded-blume border border-dashed border-border bg-background px-3 py-2.5 text-muted-foreground"><span className="font-medium text-foreground">Never sent:</span> analytics, telemetry</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ───────────────────────── Resources ───────────────────────── */}
+
+<section className="border-t border-border py-16 sm:py-20">
+  <h2 className="font-display text-2xl font-semibold tracking-tighter text-foreground sm:text-3xl">Keep exploring</h2>
+  <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <a href="/docs" className="group block rounded-blume border border-border bg-background p-5 no-underline! transition-colors hover:border-accent">
+      <div className="mb-3 text-accent"><Icon icon="book-open" size={20} /></div>
+      <div className="flex items-center gap-1.5 font-medium text-foreground">Documentation <span className="transition-transform group-hover:translate-x-0.5"><Icon icon="arrow-right" size={14} /></span></div>
+      <p className="mt-1.5 text-sm text-muted-foreground">Installation, guides, providers, and the full command reference.</p>
+    </a>
+    <a href="/blog" className="group block rounded-blume border border-border bg-background p-5 no-underline! transition-colors hover:border-accent">
+      <div className="mb-3 text-accent"><Icon icon="newspaper" size={20} /></div>
+      <div className="flex items-center gap-1.5 font-medium text-foreground">Blog <span className="transition-transform group-hover:translate-x-0.5"><Icon icon="arrow-right" size={14} /></span></div>
+      <p className="mt-1.5 text-sm text-muted-foreground">Cost breakdowns, terminal workflows, and local AI setups.</p>
+    </a>
+    <a href="/changelog" className="group block rounded-blume border border-border bg-background p-5 no-underline! transition-colors hover:border-accent">
+      <div className="mb-3 text-accent"><Icon icon="clock" size={20} /></div>
+      <div className="flex items-center gap-1.5 font-medium text-foreground">Changelog <span className="transition-transform group-hover:translate-x-0.5"><Icon icon="arrow-right" size={14} /></span></div>
+      <p className="mt-1.5 text-sm text-muted-foreground">Release notes, new commands, and improvements.</p>
+    </a>
+  </div>
+</section>
+
+{/* ───────────────────────── Final CTA ───────────────────────── */}
+
+<section className="mb-8 overflow-hidden rounded-blume border border-border bg-muted/40 px-6 py-14 text-center sm:py-20">
+  <h2 className="mx-auto max-w-2xl font-display text-3xl font-semibold tracking-tighter text-balance text-foreground sm:text-4xl">Stop paying for subscriptions you barely use.</h2>
+  <p className="mx-auto mt-4 max-w-xl text-muted-foreground">Kunji is free and open source. Pay only for the tokens you actually send.</p>
+  <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+    <a href="/docs/getting-started/installation" className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-blume bg-action px-5 text-sm font-medium text-action-foreground no-underline! transition-opacity hover:opacity-90 sm:w-auto">Install Kunji <Icon icon="arrow-right" size={14} /></a>
+    <a href="/blog/chatgpt-api-vs-plus-cost" className="inline-flex h-10 w-full items-center justify-center rounded-blume border border-border bg-background px-5 text-sm font-medium text-foreground no-underline! transition-colors hover:bg-muted sm:w-auto">API vs. Plus: the real cost</a>
+  </div>
+</section>
+
 </div>
-
-```bash
-# Install in one command
-pip install kunji
-
-# Launch the interactive terminal UI
-kunji
-```
-
----
-
-<CardGroup cols={3}>
-  <Card title="Documentation" href="/docs" icon="book-open">
-    Read comprehensive guides covering installation, mid-chat model switching, and provider setups.
-  </Card>
-  <Card title="Blog" href="/blog" icon="newspaper">
-    Explore articles, architecture write-ups, and cost breakdown comparisons.
-  </Card>
-  <Card title="Changelog" href="/changelog" icon="clock">
-    Review full release notes, new CLI commands, and performance improvements.
-  </Card>
-</CardGroup>
-
----
-
-## Why Developers Choose Kunji
-
-<CardGroup cols={2}>
-  <Card title="Direct-to-Provider Communication" icon="shield-check">
-    No intermediary servers. Your API keys stay encrypted in your OS keychain, and prompts travel straight to the provider.
-  </Card>
-  <Card title="Live Cost & Token Meter" icon="coins">
-    See exact token counts and dollar amounts for every single answer. Set strict daily budgets with automated safety caps.
-  </Card>
-  <Card title="Saved Prompts & Git Workflow" icon="terminal">
-    Use `@commit` to draft Git commit messages from staged diffs, or `@review` and `@fix` for instant code audits.
-  </Card>
-  <Card title="Free Local AI with Ollama" icon="cpu">
-    Connect to local models like Llama 3.2 and Qwen 2.5 Coder without internet access or API fees.
-  </Card>
-</CardGroup>
