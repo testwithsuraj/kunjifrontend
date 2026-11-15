@@ -43,3 +43,127 @@ div.not-prose > section[aria-label]:first-of-type > ul > li:first-of-type a > sp
     grid-template-columns: repeat(var(--blume-cols), minmax(0, 1fr));
   }
 }
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Docs / blog / changelog restyle (Tailark-inspired), step 1.
+   Every rule below is scoped to pages whose article is NOT `max-w-none`,
+   i.e. everything except the full-width landing page (`mode: custom`).
+   ─────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --kunji-shell: oklch(0.975 0 0); /* page frame behind the content panel */
+  --kunji-panel: oklch(1 0 0); /* the inset content panel */
+}
+:root[data-theme="dark"] {
+  --kunji-shell: oklch(0.085 0 0);
+  --kunji-panel: oklch(0.14 0 0);
+}
+
+/* Below lg there's no frame: the whole page is the panel colour. */
+body:has(#blume-content > article:not(.max-w-none)) {
+  background-color: var(--kunji-panel);
+}
+body:has(#blume-content > article:not(.max-w-none)) [data-blume-header] {
+  background-color: color-mix(in oklch, var(--kunji-panel) 90%, transparent);
+}
+[data-blume-doc-grid]:has(> #blume-content > article:not(.max-w-none)) {
+  /* Cards, tabs and other bg-background surfaces sit on the panel colour. */
+  --blume-background: var(--kunji-panel);
+  position: relative;
+  isolation: isolate;
+}
+
+/* lg+: dark frame with the content in a rounded inset panel. */
+@media (min-width: 64rem) {
+  body:has(#blume-content > article:not(.max-w-none)) {
+    background-color: var(--kunji-shell);
+  }
+  body:has(#blume-content > article:not(.max-w-none)) [data-blume-header] {
+    background-color: color-mix(in oklch, var(--kunji-shell) 90%, transparent);
+  }
+  [data-blume-doc-grid]:has(> #blume-content > article:not(.max-w-none)) {
+    min-height: calc(100dvh - 4rem);
+  }
+  [data-blume-doc-grid]:has(> #blume-content > article:not(.max-w-none))::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0.75rem 0.75rem 0.75rem;
+    border: 1px solid var(--blume-border);
+    border-radius: 1rem;
+    background-color: var(--kunji-panel);
+    pointer-events: none;
+  }
+  /* Pages with the docs sidebar: the panel starts after the sidebar column. */
+  [data-blume-doc-grid][class*="lg:grid-cols-[17.5rem"]:has(> #blume-content > article:not(.max-w-none))::before {
+    inset-inline-start: 17.5rem;
+  }
+  [data-blume-doc-grid]:has(> #blume-content > article:not(.max-w-none)) > #blume-nav-drawer {
+    background-color: transparent;
+  }
+  [data-blume-doc-grid]:has(> #blume-content > article:not(.max-w-none)) > #blume-content {
+    padding-top: 2.5rem;
+    padding-bottom: 3.5rem;
+  }
+}
+
+/* Quieter headings: smaller sizes, medium weight, gentler tracking. */
+#blume-content > article.prose:not(.max-w-none) > h1 {
+  font-size: 1.875rem;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+#blume-content > article.prose:not(.max-w-none) > p.text-lg {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+#blume-content > article.prose:not(.max-w-none) h2 {
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+#blume-content > article.prose:not(.max-w-none) h3 {
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+#blume-content > article.prose:not(.max-w-none) h4 {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Subtle inline code chips. */
+#blume-content > article.prose:not(.max-w-none) :not(pre) > code {
+  padding: 0.125em 0.4em;
+  border: 1px solid var(--blume-border);
+  border-radius: 0.375rem;
+  background-color: var(--blume-muted);
+  font-size: 0.85em;
+  font-weight: 400;
+}
+
+/* Table of contents: a thin rail with the current section marked on it. */
+aside blume-toc > ul.p-0 {
+  border-inline-start: 1px solid var(--blume-border);
+}
+aside blume-toc > ul.p-0 > li {
+  padding-inline-start: 0 !important;
+}
+aside blume-toc > ul.p-0 > li > a {
+  margin-inline-start: -1px;
+  padding-inline-start: 0.875rem;
+  border-inline-start: 1px solid transparent;
+  font-size: 0.8125rem;
+  transition: color 150ms, border-color 150ms;
+}
+aside blume-toc > ul.p-0 > li[data-depth="3"] > a {
+  padding-inline-start: 1.625rem;
+}
+aside blume-toc > ul.p-0 > li[data-depth="4"] > a {
+  padding-inline-start: 2.375rem;
+}
+aside blume-toc > ul.p-0 > li > a[aria-current="location"] {
+  border-inline-start-color: var(--blume-accent);
+}
