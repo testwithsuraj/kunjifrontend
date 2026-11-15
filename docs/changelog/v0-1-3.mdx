@@ -1,0 +1,49 @@
+---
+title: "v0.1.3 — One-Line Installer"
+type: changelog
+date: 2026-11-15T09:00:00Z
+description: "Install Kunji with one command on macOS, Linux and Windows — no Python needed — plus a new docs site, website and how-to guides."
+pagination: false
+changelog:
+  version: 0.1.3
+  category: Features
+---
+
+<Badge color="blue" shape="pill" stroke icon="sparkles">Features</Badge> <Badge color="green" shape="pill" stroke icon="wrench">Fixes</Badge> <Badge shape="pill" icon="download">Installer</Badge> <Badge shape="pill" icon="book-open">Docs</Badge>
+
+Kunji no longer needs Python set up by hand: a single command installs everything and puts `kunji` on your PATH.
+
+## Added
+
+- **One-line installer, no Python needed**: it installs Kunji with [uv](https://docs.astral.sh/uv/) (and Python, if needed) and puts `kunji` on your PATH, so it works in any folder — no more "kunji is not recognized".
+
+  <Tabs>
+    <Tab title="macOS / Linux">
+      ```bash
+      curl -fsSL https://kunji.iamsuraj.me/install.sh | sh
+      ```
+    </Tab>
+    <Tab title="Windows (PowerShell)">
+      ```powershell
+      irm https://kunji.iamsuraj.me/install.ps1 | iex
+      ```
+    </Tab>
+  </Tabs>
+
+- **Documentation site**: guides, provider setup pages, a full command reference generated from the code, troubleshooting and FAQ.
+- **New website**: interactive terminal demos (chat, switch model, compare, `@commit`, budget), a Features page, light/dark theme shared with the docs, Hindi pages and a mobile menu.
+- **Demo GIF and videos** in the README, recorded from the real CLI.
+- **How-to guides**: Claude in the terminal, a free AI CLI for Windows, the Groq API from the command line, ChatGPT API vs Plus cost, and AI commit messages.
+
+## Fixed
+
+- `kunji upgrade` now upgrades with uv when Kunji was installed by the installer (pip isn't there in that case).
+- The end of a chat said "1 replies"; it now says "1 reply".
+
+---
+
+## Upgrade
+
+```bash
+kunji upgrade
+```

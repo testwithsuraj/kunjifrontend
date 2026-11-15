@@ -1,71 +1,39 @@
 /* Custom Theme Overrides for Kunji Docs */
 
-/* Widen left column so "November 2026" fits on one line */
-div.not-prose > section[aria-label] {
-  grid-template-columns: 8.5rem minmax(0, 1fr) !important;
-}
-
-/* Prepend month before the existing year text, aligned at the top */
-div.not-prose > section[aria-label] h2 {
-  display: block !important;
+/* Changelog index: Blume's year-column utilities (md:grid-cols-[6rem_…],
+   text-sm!, pt-3!) are missing from the generated stylesheet, so the year
+   rendered as a full-size heading above the list. Restore the layout. */
+div.not-prose > section[aria-label] > h2 {
+  margin: 0 !important;
   padding-top: 0.75rem !important;
-  margin-top: 0 !important;
+  font-family: var(--blume-font-body);
   font-size: 0.875rem !important;
   line-height: 1.25rem !important;
   font-weight: 500 !important;
-  color: var(--color-muted-foreground, #a1a1aa) !important;
-  white-space: nowrap !important;
+  letter-spacing: normal !important;
+  color: var(--blume-muted-foreground);
+}
+@media (min-width: 48rem) {
+  div.not-prose > section[aria-label] {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    column-gap: 2rem;
+  }
 }
 
-div.not-prose > section[aria-label] h2::before {
-  content: "November ";
-}
-
-div.not-prose > section[aria-label] h2::after {
-  content: none !important;
-}
-
-/* Hide date tags on the right of changelog rows */
-div.not-prose > section[aria-label] ul li a time {
-  display: none !important;
-}
-
-/* Latest Badge on the newest release entry */
-div.not-prose > section[aria-label]:first-of-type ul li:first-of-type a > span:first-child::after {
+/* Changelog index: mark the newest release with a "Latest" pill. */
+div.not-prose > section[aria-label]:first-of-type > ul > li:first-of-type a > span:first-child::after {
   content: "Latest";
   display: inline-flex;
   align-items: center;
-  background-color: #2563eb;
-  color: #ffffff;
-  font-size: 0.65rem;
+  margin-left: 0.6rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background-color: var(--blume-accent);
+  color: var(--blume-accent-foreground);
+  font-size: 0.7rem;
   font-weight: 600;
   line-height: 1;
-  padding: 0.28rem 0.7rem;
-  border-radius: 9999px;
-  margin-left: 0.65rem;
-  vertical-align: middle;
-  letter-spacing: 0.02em;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-}
-
-/* Category Badge (Features, Release) matching padding and style */
-div.not-prose > section[aria-label] ul li a > span.rounded-full {
-  display: inline-flex;
-  align-items: center;
-  line-height: 1 !important;
-  padding: 0.28rem 0.7rem !important;
-  border-radius: 9999px !important;
-  font-size: 0.65rem !important;
-  font-weight: 600 !important;
-  border: 1px solid rgba(59, 130, 246, 0.45) !important;
-  background-color: rgba(59, 130, 246, 0.12) !important;
-  color: #60a5fa !important;
-}
-
-:root[data-theme="light"] div.not-prose > section[aria-label] ul li a > span.rounded-full {
-  border: 1px solid rgba(37, 99, 235, 0.35) !important;
-  background-color: rgba(37, 99, 235, 0.08) !important;
-  color: #1d4ed8 !important;
+  vertical-align: 0.1em;
 }
 
 /* CardGroup `cols`: the generated arbitrary grid utility is missing from the
