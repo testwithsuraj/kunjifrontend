@@ -6,6 +6,15 @@ description: Common questions about Kunji, pricing, security, and supported mode
 ### Is Kunji free to use?
 Yes. Kunji is 100% free and open-source software licensed under Apache 2.0. You only pay the respective AI providers (OpenAI, Anthropic, etc.) for the raw API tokens you consume. If you use Ollama or free provider tiers (Groq, Gemini), your cost is \$0.
 
+### How do I install Kunji?
+Run one command. On macOS or Linux: `curl -fsSL https://kunji.iamsuraj.me/install.sh | sh`. On Windows (PowerShell): `irm https://kunji.iamsuraj.me/install.ps1 | iex`. The installer sets up Python for you and adds `kunji` to your `PATH`. See [Installation](/docs/getting-started/installation).
+
+### Do I need Python installed?
+No. The one-line installer uses [uv](https://docs.astral.sh/uv/), which downloads Python 3.11+ automatically if you don't have it and keeps Kunji isolated from your other Python apps.
+
+### How do I update or uninstall Kunji?
+Update with `kunji upgrade`. Uninstall with `uv tool uninstall kunji`.
+
 ### How is this different from ChatGPT Plus or Claude Pro?
 Instead of paying \$20/month per service, Kunji lets you access all models in one place and pay strictly per token. For light-to-moderate use, API costs often average under \$1–\$3 per month.
 

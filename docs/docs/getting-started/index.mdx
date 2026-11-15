@@ -9,10 +9,20 @@ description: "What is Kunji, how it works, and why developers choose terminal AI
 
 You pay each AI provider directly per token. Kunji never sees your bill, your API keys, or your conversation data.
 
-```bash
-pip install kunji
-kunji
-```
+<Tabs>
+  <Tab title="macOS / Linux">
+    ```bash
+    curl -fsSL https://kunji.iamsuraj.me/install.sh | sh
+    kunji
+    ```
+  </Tab>
+  <Tab title="Windows (PowerShell)">
+    ```powershell
+    irm https://kunji.iamsuraj.me/install.ps1 | iex
+    kunji
+    ```
+  </Tab>
+</Tabs>
 
 ---
 
@@ -43,7 +53,7 @@ There are no intermediary Kunji servers. Your credentials are never stored in pl
 
 <CardGroup cols={3}>
   <Card title="Installation" href="/docs/getting-started/installation" icon="download">
-    Install on Windows, macOS, or Linux using pip, pipx, or standalone binaries.
+    Install on Windows, macOS, or Linux with one command — no Python setup needed.
   </Card>
   <Card title="Quickstart" href="/docs/getting-started/quickstart" icon="rocket">
     Configure your first provider API key and start chatting in 2 minutes.

@@ -15,33 +15,38 @@ kunji doctor
 
 ## Installation & PATH Issues
 
-### `'kunji' is not recognized as an internal or external command`
-Kunji was installed into Python's `Scripts` directory, which is missing from your system `PATH`.
+### `'kunji' is not recognized` / `command not found`
+The folder containing `kunji` isn't on your `PATH`. The easiest fix is to (re)install with the one-line installer, which adds it to your `PATH` for you:
 
-You can always run Kunji directly through Python:
+<Tabs>
+  <Tab title="macOS / Linux">
+    ```bash
+    curl -fsSL https://kunji.iamsuraj.me/install.sh | sh
+    ```
+  </Tab>
+  <Tab title="Windows (PowerShell)">
+    ```powershell
+    irm https://kunji.iamsuraj.me/install.ps1 | iex
+    ```
+  </Tab>
+</Tabs>
+
+Then **open a new terminal** — `PATH` changes only apply to newly opened windows. The command is lowercase: `kunji`.
+
+If you installed with pip, `python -m kunji` always works as a fallback.
+
+### Windows: the installer is blocked in Command Prompt
+`irm … | iex` is a PowerShell command. From **Command Prompt**, run it through PowerShell:
 
 ```bash
-python -m kunji
+powershell -ExecutionPolicy ByPass -c "irm https://kunji.iamsuraj.me/install.ps1 | iex"
 ```
 
-**Permanent Windows Fix**:
-1. Run `python -m pip show -f kunji` to find the directory (typically `C:\Users\<user>\AppData\Local\Programs\Python\Python31x\Scripts`).
-2. Add that `Scripts` directory to your user `PATH` environment variable.
-
-### `'pip' is not recognized`
-Run pip through Python explicitly:
-
-```bash
-python -m pip install kunji
-```
+### An older version runs after installing
+A previous `pip install kunji` copy can shadow the new one. Uninstall the old copy with `python -m pip uninstall kunji` (Windows: `py -m pip uninstall kunji`), then open a new terminal and check `kunji --version`.
 
 ### Linux: `error: externally-managed-environment`
-Debian and Ubuntu 23+ restrict global pip installs. Use `pipx`:
-
-```bash
-sudo apt install pipx
-pipx install kunji
-```
+This comes from installing with pip on Debian, Ubuntu 23+, or Fedora. Use the one-line installer instead — it installs Kunji in its own environment with uv and never touches the system Python.
 
 ---
 
