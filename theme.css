@@ -292,3 +292,28 @@ aside blume-toc > ul.p-0 > li > a[aria-current="location"] {
 [data-blume-doc-grid] > aside.sticky h2 {
   font-size: 0.75rem;
 }
+
+/* Sidebar / mobile drawer order on every breakpoint: sections, tree, then
+   the pinned links at the foot. */
+#blume-nav-drawer {
+  display: flex;
+  flex-direction: column;
+}
+#blume-nav-drawer > nav.md\:hidden { order: 1; }
+#blume-nav-drawer > [data-blume-nav-tree] { order: 2; }
+#blume-nav-drawer > nav:not(.md\:hidden):not([data-blume-nav-tree]) {
+  order: 3;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-bottom: 0;
+}
+#blume-nav-drawer > nav.md\:hidden {
+  margin-bottom: 1.25rem;
+}
+/* Pages without a docs sidebar (blog, changelog index) keep the drawer
+   hidden on desktop. */
+@media (min-width: 64rem) {
+  #blume-nav-drawer.lg\:hidden {
+    display: none;
+  }
+}
