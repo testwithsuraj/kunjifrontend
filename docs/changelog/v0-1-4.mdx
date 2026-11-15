@@ -1,0 +1,45 @@
+---
+title: "v0.1.4 — Cleaner Installer & Docs Fixes"
+type: changelog
+date: 2026-11-15T18:00:00Z
+description: "A quieter installer with a three-step progress view, one-line install everywhere in the docs, and a fix for unstyled docs pages."
+pagination: false
+changelog:
+  version: 0.1.4
+  category: Improvements
+---
+
+<Badge variant="accent" shape="pill">Latest</Badge> <Badge color="blue" shape="pill" stroke icon="sparkles">Improvements</Badge> <Badge color="green" shape="pill" stroke icon="wrench">Fixes</Badge> <Badge shape="pill" icon="download">Installer</Badge>
+
+A polish release focused on the install experience and the documentation site.
+
+## Changed
+
+- **Calmer installer output**: the installer now shows three short steps with a progress spinner and timer instead of a long list of packages. The full uv output appears only if something goes wrong.
+- **One-line install everywhere**: the install page, troubleshooting, FAQ, how-to guides and the home page now lead with the one-line installer, with macOS/Linux and Windows tabs.
+
+## Fixed
+
+- **Unstyled docs**: the docs at [kunji.iamsuraj.me/docs](https://kunji.iamsuraj.me/docs/) showed without styles or logo because they were still built for the old `testwithsuraj.github.io/kunji/` address.
+
+---
+
+## Install or Upgrade
+
+<Tabs>
+  <Tab title="macOS / Linux">
+    ```bash
+    curl -fsSL https://kunji.iamsuraj.me/install.sh | sh
+    ```
+  </Tab>
+  <Tab title="Windows (PowerShell)">
+    ```powershell
+    irm https://kunji.iamsuraj.me/install.ps1 | iex
+    ```
+  </Tab>
+  <Tab title="Already installed">
+    ```bash
+    kunji upgrade
+    ```
+  </Tab>
+</Tabs>
