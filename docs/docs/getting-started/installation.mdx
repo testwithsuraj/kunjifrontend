@@ -1,62 +1,61 @@
 ---
 title: "Installation"
-description: "Install Kunji on Windows, macOS, or Linux using pip, pipx, or standalone binaries."
+description: "Install Kunji on Windows, macOS, or Linux with one command. No Python setup needed."
 ---
 
-Kunji requires **Python 3.11 or newer**. Standalone pre-compiled binaries are also available for Windows and Linux without requiring Python.
+Install Kunji with a single command. You don't need Python installed first, and `kunji` works from any folder afterwards.
 
-## Install with pip
+## One-Line Installer (Recommended)
 
-### Windows
-Open **Windows Terminal**, **PowerShell**, or **Command Prompt** and run:
+<Tabs>
+  <Tab title="Windows (PowerShell)">
+    Open **PowerShell** or **Windows Terminal** and run:
 
-```bash
-python -m pip install kunji
-```
+    ```powershell
+    irm https://kunji.iamsuraj.me/install.ps1 | iex
+    ```
 
-> If `python` is not found, try `py -m pip install kunji`. If neither works, install Python from [python.org](https://www.python.org/downloads/) and ensure **"Add python.exe to PATH"** is checked on the first screen of the installer.
+    From **Command Prompt** instead:
 
-### macOS
-Open **Terminal** and run:
+    ```bash
+    powershell -ExecutionPolicy ByPass -c "irm https://kunji.iamsuraj.me/install.ps1 | iex"
+    ```
+  </Tab>
+  <Tab title="macOS / Linux">
+    Open **Terminal** and run:
 
-```bash
-python3 -m pip install kunji
-```
+    ```bash
+    curl -fsSL https://kunji.iamsuraj.me/install.sh | sh
+    ```
+  </Tab>
+</Tabs>
 
-### Linux
-```bash
-python3 -m pip install --user kunji
-```
-
-If your Linux distribution uses an **externally managed environment** (Debian, Ubuntu 23+, Fedora), use `pipx`:
-
-```bash
-sudo apt install pipx
-pipx install kunji
-```
-
----
-
-## Standalone Binaries (No Python Required)
-
-### Windows Standalone `.exe`
-1. Download `kunji-windows-x64.exe` from the [latest GitHub release](https://github.com/testwithsuraj/kunji/releases/latest).
-2. Rename it to `kunji.exe` and place it in a folder (e.g. `C:\Tools\kunji.exe`).
-3. Add that folder to your system `PATH` to run `kunji` from any command prompt.
-
-### Linux Binary
-Download `kunji-linux-x64` from [GitHub releases](https://github.com/testwithsuraj/kunji/releases/latest):
+When it finishes, **open a new terminal** and run:
 
 ```bash
-chmod +x kunji-linux-x64
-./kunji-linux-x64 --version
+kunji
 ```
+
+### What the Installer Does
+
+1. Installs [uv](https://docs.astral.sh/uv/) if you don't already have it (uv is a single file).
+2. Runs `uv tool install kunji`. uv downloads Python 3.11+ by itself if needed and keeps Kunji in its own environment, so it never clashes with your other Python apps.
+3. Adds the folder containing the `kunji` command to your `PATH`.
+
+### Installer Options
+
+Set these environment variables before running the installer:
+
+| Variable | Effect |
+| :--- | :--- |
+| `KUNJI_VERSION` | Install a specific version instead of the newest (e.g. `0.1.4`) |
+| `KUNJI_NO_MODIFY_PATH` | Set to `1` to leave your `PATH` unchanged |
 
 ---
 
 ## Verify Your Installation
 
-Verify that Kunji is properly installed and detected:
+Check that Kunji is installed and on your `PATH`:
 
 ```bash
 kunji --version
@@ -68,21 +67,41 @@ Run the built-in diagnostic checker:
 kunji doctor
 ```
 
-`kunji doctor` verifies your Python environment, file storage permissions, OS keychain access, and configured AI providers.
+`kunji doctor` verifies your environment, file storage permissions, OS keychain access, and configured AI providers.
 
 ---
 
 ## Updating Kunji
 
-Kunji checks for updates daily via PyPI and can upgrade itself with a single command:
+Kunji checks for new versions daily and can upgrade itself with a single command:
 
 ```bash
 kunji upgrade
 ```
 
-Or via pip:
+`kunji upgrade` uses uv automatically when Kunji was installed with the installer. You can also re-run the one-line installer at any time to get the latest version.
+
+## Uninstalling
 
 ```bash
-python -m pip install --upgrade kunji
+uv tool uninstall kunji
 ```
 
+---
+
+## Other Install Methods
+
+Prefer to manage packages yourself? These work too:
+
+| Method | Command |
+| :--- | :--- |
+| **uv** | `uv tool install kunji` |
+| **pipx** | `pipx install kunji` |
+| **pip** (Python 3.11+) | `python -m pip install kunji` (Windows: `py -m pip install kunji`) |
+| **Single file, no install** | `kunji-windows-x64.exe` or `kunji-linux-x64` from the [latest GitHub release](https://github.com/testwithsuraj/kunji/releases/latest) |
+
+:::note
+With pip, `kunji` may not be found afterwards ("not recognized" / "command not found") because pip placed it in a folder that isn't on your `PATH`. `python -m kunji` always works, or switch to the one-line installer above, which sets up `PATH` for you.
+:::
+
+`winget`, Scoop, and Homebrew packages are on the roadmap.

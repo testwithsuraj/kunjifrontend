@@ -1,31 +1,26 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const METHODS = [
-  {
-    id: "unix",
-    label: "macOS / Linux",
-    prompt: "$",
-    command: "curl -fsSL https://kunji.iamsuraj.me/install.sh | sh",
-  },
   {
     id: "windows",
     label: "Windows (PowerShell)",
     prompt: "PS>",
     command: "irm https://kunji.iamsuraj.me/install.ps1 | iex",
   },
+  {
+    id: "unix",
+    label: "macOS / Linux",
+    prompt: "$",
+    command: "curl -fsSL https://kunji.iamsuraj.me/install.sh | sh",
+  },
 ] as const;
 
 export const client = "load";
 
 export default function InstallCommand() {
-  const [active, setActive] = useState<(typeof METHODS)[number]["id"]>("unix");
+  const [active, setActive] = useState<(typeof METHODS)[number]["id"]>("windows");
   const [copied, setCopied] = useState(false);
   const method = METHODS.find((m) => m.id === active) ?? METHODS[0];
-
-  // Default to the PowerShell command for Windows visitors.
-  useEffect(() => {
-    if (/windows/i.test(navigator.userAgent)) setActive("windows");
-  }, []);
 
   const copy = async () => {
     try {
